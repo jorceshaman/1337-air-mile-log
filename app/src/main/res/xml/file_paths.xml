@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="pdf_reports" path="reports/" />
+    <cache-path name="pdf_exports" path="exports/" />
+    <cache-path name="cache_root" path="." />
+    <files-path name="app_backups" path="backups/" />
+    <files-path name="custom_languages" path="custom_languages/" />
+    <external-files-path name="ext_documents" path="Documents/" />
+</paths>

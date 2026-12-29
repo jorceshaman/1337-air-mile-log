@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Air-Mile radar arc in safe zone -->
+    <path
+        android:strokeColor="#1E3A8A"
+        android:strokeWidth="2"
+        android:pathData="M24,52 A30,30 0 0,1 84,52" />
+    <path
+        android:strokeColor="#F59E0B"
+        android:strokeWidth="1.8"
+        android:strokeAlpha="0.75"
+        android:pathData="M28,52 A26,26 0 0,1 80,52" />
+
+    <!-- Airplane Outline (soaring upwards) -->
+    <path
+        android:fillColor="#152238"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:pathData="M54,23 L56.5,36 L84,48 L84,52 L57,48 L57,60 L67,66 L67,69 L54,66.5 L41,69 L41,66 L51,60 L51,48 L24,52 L24,48 L51.5,36 Z" />
+
+    <!-- Central Cockpit Accent -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M54,28 L55.5,35 L52.5,35 Z" />
+
+    <!-- Number "150" (150 Air-Mile Exemption) -->
+    <!-- Digit 1 -->
+    <path
+        android:strokeColor="#F59E0B"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M38,75 L43,72 L43,84 M40,84 L46,84" />
+
+    <!-- Digit 5 -->
+    <path
+        android:strokeColor="#F59E0B"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M56,72 L49,72 L49,77 C50,76.5 51.5,76.2 53,76.5 C55.5,77 56.8,78.8 56.8,80.5 C56.8,82.5 55,84 52,84 C49.5,84 48,82.8 47.5,81.5" />
+
+    <!-- Digit 0 -->
+    <path
+        android:strokeColor="#F59E0B"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M65,72 C61.5,72 59.8,75 59.8,78 C59.8,81 61.5,84 65,84 C68.5,84 70.2,81 70.2,78 C70.2,75 68.5,72 65,72 Z" />
+</vector>
+
