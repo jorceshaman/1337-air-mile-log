@@ -43,12 +43,12 @@ data class FuelEntryEntity(
     /**
      * Locale-aware formatted date string.
      */
-    fun formattedDate(locale: java.util.Locale): String {
+    fun formattedDate(locale: java.util.Locale, unknownDateLabel: String = "Unknown Date"): String {
         return try {
             val date = java.time.LocalDate.ofEpochDay(dateEpochDay)
             date.format(java.time.format.DateTimeFormatter.ofPattern("MMM d, yyyy", locale))
         } catch (_: Exception) {
-            "Unknown Date"
+            unknownDateLabel
         }
     }
 

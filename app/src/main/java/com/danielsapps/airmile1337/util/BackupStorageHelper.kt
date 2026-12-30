@@ -123,9 +123,10 @@ object BackupStorageHelper {
         }
     }
 
-    fun ensureNotificationChannel(context: Context) {
-        val name = "Automatic Backups & Compliance Archives"
-        val descriptionText = "Notifications for completed scheduled backups and data exports"
+    fun ensureNotificationChannel(context: Context, appLanguage: String = "en") {
+        val strings = AppLocalization.getStrings(appLanguage, context)
+        val name = strings.notifChannelBackupName
+        val descriptionText = strings.notifChannelBackupDesc
         val importance = NotificationManager.IMPORTANCE_DEFAULT
         val channel = NotificationChannel(BACKUP_NOTIFICATION_CHANNEL_ID, name, importance).apply {
             description = descriptionText
@@ -139,9 +140,11 @@ object BackupStorageHelper {
         title: String,
         message: String,
         fileUri: Uri?,
-        mimeType: String = "application/octet-stream"
+        mimeType: String = "application/octet-stream",
+        appLanguage: String = "en"
     ) {
-        ensureNotificationChannel(context)
+        ensureNotificationChannel(context, appLanguage)
+        val strings = AppLocalization.getStrings(appLanguage, context)
 
         val builder = NotificationCompat.Builder(context, BACKUP_NOTIFICATION_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_duty)
@@ -171,12 +174,12 @@ object BackupStorageHelper {
             val pendingShareIntent = PendingIntent.getActivity(
                 context,
                 1,
-                Intent.createChooser(shareIntent, AppLocalization.getStrings("en").storageShareBackupChooserTitle),
+                Intent.createChooser(shareIntent, strings.storageShareBackupChooserTitle),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
 
             builder.setContentIntent(pendingViewIntent)
-            builder.addAction(0, "Share / Send", pendingShareIntent)
+            builder.addAction(0, strings.notifActionShareSend, pendingShareIntent)
         }
 
         try {

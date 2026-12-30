@@ -42,6 +42,10 @@ data class RestComplianceCheck(
             val minutes = offDutyMinutes % 60
             return "${hours}h ${minutes}m"
         }
+    fun formatOffDutyHours(strings: com.danielsapps.airmile1337.util.AppStrings): String {
+        if (lastSignOutTimeMillis == null) return strings.restFirstShiftNoPrevSignOut
+        return offDutyHoursFormatted
+    }
     val remainingRestMinutes: Long
         get() = (requiredOffDutyMinutes - offDutyMinutes).coerceAtLeast(0)
     val remainingRestFormatted: String

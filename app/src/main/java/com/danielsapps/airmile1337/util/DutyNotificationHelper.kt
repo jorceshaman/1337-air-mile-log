@@ -22,6 +22,9 @@ object DutyNotificationHelper {
     private var lastConfiguredLanguage: String? = null
 
     @Volatile
+    private var lastConfiguredServiceLanguage: String? = null
+
+    @Volatile
     private var legacyChannelsPurged: Boolean = false
 
     fun getActiveChannelId(context: Context): String = CHANNEL_ID
@@ -104,31 +107,33 @@ object DutyNotificationHelper {
         lastConfiguredLanguage = appLanguage
     }
 
-    fun createServiceNotificationChannel(context: Context) {
+    fun createServiceNotificationChannel(context: Context, appLanguage: String = "en") {
         val notificationManager: NotificationManager =
             context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        if (notificationManager.getNotificationChannel(SERVICE_CHANNEL_ID) != null) return
+        if (notificationManager.getNotificationChannel(SERVICE_CHANNEL_ID) != null && lastConfiguredServiceLanguage == appLanguage) return
 
+        val strings = AppLocalization.getStrings(appLanguage, context)
         val channel = NotificationChannel(
             SERVICE_CHANNEL_ID,
-            "Duty Background Service",
+            strings.notifChannelServiceName,
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "Internal service keeping active on-duty tracking alive in the background"
+            description = strings.notifChannelServiceDesc
             setShowBadge(false)
             lockscreenVisibility = android.app.Notification.VISIBILITY_SECRET
             enableVibration(false)
             setSound(null, null)
         }
         notificationManager.createNotificationChannel(channel)
+        lastConfiguredServiceLanguage = appLanguage
     }
 
     fun buildServicePlaceholderNotification(
         context: Context,
         appLanguage: String = "en"
     ): android.app.Notification {
-        createServiceNotificationChannel(context)
+        createServiceNotificationChannel(context, appLanguage)
         val strings = AppLocalization.getStrings(appLanguage, context)
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -221,7 +226,7 @@ object DutyNotificationHelper {
             append(contentText)
             append("\n$baseLabel: ").append(shift.baseOfOperations)
             if (!subStatus.isNullOrBlank()) {
-                append("\nGPS: ").append(subStatus)
+                append("\n").append(String.format(strings.notifGpsPrefixFormat, subStatus))
             }
         }
 
@@ -259,6 +264,7 @@ object DutyNotificationHelper {
         appLanguage: String = "en"
     ): android.app.Notification {
         createNotificationChannel(context, appLanguage)
+        val strings = AppLocalization.getStrings(appLanguage, context)
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
@@ -279,12 +285,10 @@ object DutyNotificationHelper {
 
         return NotificationCompat.Builder(context, channelId)
             .setSmallIcon(iconRes)
-            .setContentTitle("1337 Air Mile Log • Test Alert")
-            .setContentText("Notifications active! The 14-hour duty timer will display here when on-duty.")
+            .setContentTitle(strings.notifTestAlertTitle)
+            .setContentText(strings.notifTestAlertDesc)
             .setStyle(
-                NotificationCompat.BigTextStyle().bigText(
-                    "Notifications are active and configured properly! The 14-hour countdown ticker and truck duty timer will show here whenever you are signed in on duty."
-                )
+                NotificationCompat.BigTextStyle().bigText(strings.notifTestAlertBigText)
             )
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setPriority(NotificationCompat.PRIORITY_HIGH)

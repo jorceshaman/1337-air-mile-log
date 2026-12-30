@@ -1,0 +1,17 @@
+{
+  "entries": {
+    "string:app_version_format": {
+      "file": "strings.xml",
+      "id": "string:app_version_format",
+      "name": "app_version_format",
+      "preserve_quotes": false,
+      "sha256": "377f5b14e39c2fe3c741e2cbb8ebb4b3f7a376f3927296e6a63016a634d4e817",
+      "type": "string",
+      "value": "Version %1$s (Build %2$d)"
+    }
+  },
+  "schema_version": 1,
+  "source_files_sha256": {
+    "strings.xml": "ec39722c824a44237beef8441f2e9e4e48fe29a879826e50bc77d4d0a464d914"
+  }
+}

@@ -597,7 +597,7 @@ fun SettingsScreen(
                                 Icon(imageVector = Icons.Default.Security, contentDescription = null, tint = AmberSafety500, modifier = Modifier.size(24.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = if (currentSettings.isCanada()) "NSC ROADSIDE INSPECTION MODE" else "DOT ROADSIDE INSPECTION MODE",
+                                    text = if (currentSettings.isCanada()) currentStrings.nscRoadsideModeTitle else currentStrings.dotRoadsideModeTitle,
                                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -605,9 +605,9 @@ fun SettingsScreen(
 
                             Text(
                                 text = if (currentSettings.isCanada()) {
-                                    "Official tamper-evident timecard view for law enforcement and NSC / CVOR inspectors, showing today's reporting/release times, home terminal, and preceding 14 days on-duty records (SOR/2005-313 s. 77(3))."
+                                    currentStrings.settingsRoadsideDescCanada
                                 } else {
-                                    "Official tamper-evident timecard view for law enforcement and DOT officers, showing today's reporting/release times, primary terminal location, and preceding 7 days on-duty records (§ 395.1(e)(1))."
+                                    currentStrings.settingsRoadsideDescUs
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -783,7 +783,7 @@ fun SettingsScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = if (currentSettings.isCanada()) "Home Terminal Location *" else "${currentStrings.baseOfOperationsTitle} *",
+                                text = if (currentSettings.isCanada()) "${currentStrings.designatedHomeTerminal} *" else "${currentStrings.baseOfOperationsTitle} *",
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -857,7 +857,7 @@ fun SettingsScreen(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "Coordinates stored for this terminal (Geofencing active)",
+                                    text = currentStrings.settingsTerminalCoordsStored,
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = EmeraldOnDuty
                                 )
@@ -881,7 +881,7 @@ fun SettingsScreen(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "Terminal address changed — tap lookup to grab updated coordinates",
+                                    text = currentStrings.settingsTerminalCoordsChangedPrompt,
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = AmberSafety500
                                 )
@@ -937,7 +937,7 @@ fun SettingsScreen(
                                                     )
                                                     viewModel.updateDriverSettings(updated)
                                                     lastStoredTerminalAddress = baseOfOperations.trim()
-                                                    saveSuccessMessage = "Terminal geofence coordinates updated to ${String.format(Locale.US, "%.5f", roundedLat)}°N, ${String.format(Locale.US, "%.5f", kotlin.math.abs(roundedLng))}°W${if (autoZone != null) " ($autoZone)" else ""}."
+                                                    saveSuccessMessage = String.format(Locale.US, currentStrings.terminalGeofenceUpdatedFormat, roundedLat, kotlin.math.abs(roundedLng), if (autoZone != null) " ($autoZone)" else "")
                                                 }
                                             } catch (_: Exception) {}
                                         }
@@ -974,9 +974,9 @@ fun SettingsScreen(
                                             )
                                             viewModel.updateDriverSettings(updated)
                                             lastStoredTerminalAddress = baseOfOperations.trim()
-                                            saveSuccessMessage = "Offline GPS Terminal set to ${String.format(Locale.US, "%.5f", lat)}°N, ${String.format(Locale.US, "%.5f", kotlin.math.abs(lng))}°W${if (autoZone != null) " ($autoZone)" else ""}."
+                                            saveSuccessMessage = String.format(Locale.US, currentStrings.offlineGpsTerminalSetFormat, lat, kotlin.math.abs(lng), if (autoZone != null) " ($autoZone)" else "")
                                         } else {
-                                            saveSuccessMessage = "Unable to acquire GPS fix. Check Location permission or enter coordinates manually."
+                                            saveSuccessMessage = currentStrings.offlineGpsFixFailedMessage
                                         }
                                     }
                                 },
@@ -1039,9 +1039,9 @@ fun SettingsScreen(
                                         )
                                     )
                                     saveSuccessMessage = if (newZoneId.isNotBlank()) {
-                                        "Home Terminal Time Zone set to $newZoneId."
+                                        String.format(currentStrings.settingsTzSetFormat, newZoneId)
                                     } else {
-                                        "Home Terminal Time Zone returned to Automatic."
+                                        currentStrings.settingsTzReturnedAuto
                                     }
                                 },
                                 shape = RoundedCornerShape(8.dp),
@@ -1183,7 +1183,7 @@ fun SettingsScreen(
                                             }
                                         }
                                         val subText = buildList {
-                                            if (profile.usdotNumber.isNotBlank()) add("USDOT: ${profile.usdotNumber}")
+                                            if (profile.usdotNumber.isNotBlank()) add(String.format(if (currentSettings.isCanada()) currentStrings.carrierNumberShortPrefixCanadaFormat else currentStrings.carrierNumberShortPrefixUsFormat, profile.usdotNumber))
                                             if (profile.baseOfOperations.isNotBlank()) add(profile.baseOfOperations)
                                         }.joinToString(" • ")
                                         if (subText.isNotBlank()) {
@@ -1196,14 +1196,14 @@ fun SettingsScreen(
                                             onClick = { carrierForEdit = profile },
                                             modifier = Modifier.minimumInteractiveComponentSize().testTag("edit_carrier_${profile.id}")
                                         ) {
-                                            Icon(imageVector = Icons.Default.Edit, contentDescription = "Edit Carrier", tint = AmberSafety500, modifier = Modifier.size(16.dp))
+                                            Icon(imageVector = Icons.Default.Edit, contentDescription = currentStrings.editCarrierDesc, tint = AmberSafety500, modifier = Modifier.size(16.dp))
                                         }
                                         if (carrierProfiles.size > 1 && !isActive) {
                                             IconButton(
                                                 onClick = { viewModel.removeCarrierProfile(profile.id) },
                                                 modifier = Modifier.minimumInteractiveComponentSize().testTag("delete_carrier_${profile.id}")
                                             ) {
-                                                Icon(imageVector = Icons.Default.Delete, contentDescription = "Delete Carrier", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
+                                                Icon(imageVector = Icons.Default.Delete, contentDescription = currentStrings.deleteCarrierDesc, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
                                             }
                                         }
                                     }
@@ -1349,7 +1349,7 @@ fun SettingsScreen(
                         modifier = Modifier.fillMaxWidth().testTag("saved_trailers_dropdown_box")
                     ) {
                         OutlinedTextField(
-                            value = if (defaultTrailer.isNotBlank() && savedList.contains(defaultTrailer)) "Default Trailer: $defaultTrailer" else "Saved Fleet Trailers (${savedList.size} registered)",
+                            value = if (defaultTrailer.isNotBlank() && savedList.contains(defaultTrailer)) String.format(currentStrings.settingsDefaultTrailerFormat, defaultTrailer) else String.format(currentStrings.settingsSavedTrailersCountFormat, savedList.size),
                             onValueChange = {},
                             readOnly = true,
                             label = { Text(currentStrings.fleetTrailersDropdownLabel) },
@@ -1402,7 +1402,7 @@ fun SettingsScreen(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Default.Delete,
-                                                    contentDescription = "Delete Trailer",
+                                                    contentDescription = currentStrings.deleteTrailerDesc,
                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier.size(16.dp)
                                                 )
@@ -1432,7 +1432,7 @@ fun SettingsScreen(
                                 trailingIcon = {
                                     Icon(
                                         imageVector = Icons.Default.Close,
-                                        contentDescription = "Remove",
+                                        contentDescription = currentStrings.removeActionDesc,
                                         modifier = Modifier
                                             .size(16.dp)
                                             .clickable {
@@ -1914,14 +1914,14 @@ fun SettingsScreen(
                                         Column {
                                             Row(verticalAlignment = Alignment.CenterVertically) {
                                                 Text(
-                                                    text = profile.driverName.ifBlank { "Driver #${profile.id}" },
+                                                    text = profile.driverName.ifBlank { String.format(currentStrings.activeDriverChipFormat, profile.id) },
                                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                                                     color = MaterialTheme.colorScheme.onSurface
                                                 )
                                                 if (isActive) {
                                                     Spacer(modifier = Modifier.width(6.dp))
                                                     Text(
-                                                        text = "(Active)",
+                                                        text = currentStrings.backupProfileActiveSuffix.trim(),
                                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                                         color = AmberSafety500
                                                     )
@@ -1930,14 +1930,14 @@ fun SettingsScreen(
                                                     Spacer(modifier = Modifier.width(4.dp))
                                                     Icon(
                                                         imageVector = Icons.Default.Lock,
-                                                        contentDescription = "PIN Protected",
+                                                        contentDescription = currentStrings.pinProtectedDesc,
                                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                         modifier = Modifier.size(14.dp)
                                                     )
                                                 }
                                             }
                                             Text(
-                                                text = "Default Truck: ${profile.defaultTruckNumber.ifBlank { "Not set" }}",
+                                                text = String.format(currentStrings.settingsDefaultTruckFormat, profile.defaultTruckNumber.ifBlank { currentStrings.settingsDefaultTruckNotSet }),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
@@ -1968,7 +1968,7 @@ fun SettingsScreen(
                                                 ) {
                                                     Icon(
                                                         imageVector = Icons.Default.Delete,
-                                                        contentDescription = "Delete Profile",
+                                                        contentDescription = currentStrings.deleteProfileDesc,
                                                         tint = ViolationRed,
                                                         modifier = Modifier.size(16.dp)
                                                     )
@@ -2177,8 +2177,8 @@ fun SettingsScreen(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = when {
-                                        isNotificationActive -> "Active • Tracking On-Duty Shift"
-                                        isNotificationStandby -> "Standby • Activates when signed in on duty"
+                                        isNotificationActive -> currentStrings.notifStatusTrackingShift
+                                        isNotificationStandby -> currentStrings.notifStatusStandby
                                         else -> currentStrings.notificationStatusDisabled
                                     },
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
@@ -2212,11 +2212,11 @@ fun SettingsScreen(
                                                 android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU
                                             ) {
                                                 mgr.notify(DutyNotificationHelper.TEST_NOTIFICATION_ID, testNotif)
-                                                android.widget.Toast.makeText(context, "Test alert sent! Check notification drawer.", android.widget.Toast.LENGTH_SHORT).show()
+                                                android.widget.Toast.makeText(context, currentStrings.notifTestAlertSentToast, android.widget.Toast.LENGTH_SHORT).show()
                                             }
                                         } catch (_: SecurityException) {
                                         } catch (e: Throwable) {
-                                            android.widget.Toast.makeText(context, "Unable to post test notification: ${e.message}", android.widget.Toast.LENGTH_SHORT).show()
+                                            android.widget.Toast.makeText(context, String.format(currentStrings.notifTestAlertFailedFormat, e.message ?: ""), android.widget.Toast.LENGTH_SHORT).show()
                                         }
                                     },
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
@@ -2244,12 +2244,12 @@ fun SettingsScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                                 Text(
-                                    text = "Battery: Optimized (Samsung One UI)",
+                                    text = currentStrings.settingsBatteryOptimizedTitle,
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "Set to 'Unrestricted' so the duty timer is never killed in the background.",
+                                    text = currentStrings.settingsBatteryOptimizedDesc,
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -2260,7 +2260,7 @@ fun SettingsScreen(
                                 shape = RoundedCornerShape(6.dp),
                                 modifier = Modifier.testTag("open_battery_settings_button")
                             ) {
-                                Text("Unrestrict", style = MaterialTheme.typography.labelSmall)
+                                Text(currentStrings.settingsBatteryUnrestrictButton, style = MaterialTheme.typography.labelSmall)
                             }
                         }
                     }
@@ -2272,7 +2272,7 @@ fun SettingsScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Dashboard notification banner is currently dismissed.",
+                                text = currentStrings.settingsNotifBannerDismissed,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.weight(1f)
@@ -2770,7 +2770,7 @@ fun SettingsScreen(
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "Tap to change language / Toucher pour changer",
+                                    text = currentStrings.settingsTapToChangeLanguage,
                                     style = MaterialTheme.typography.labelSmall,
                                     color = AmberSafety500
                                 )
@@ -2779,7 +2779,7 @@ fun SettingsScreen(
 
                         Icon(
                             imageVector = Icons.Default.Translate,
-                            contentDescription = "Change Language",
+                            contentDescription = currentStrings.changeLanguageDesc,
                             tint = AmberSafety500,
                             modifier = Modifier.size(22.dp)
                         )
@@ -2883,7 +2883,7 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     OutlinedTextField(
-                        value = if (currentSettings.isCanada()) "🇨🇦 Canada — 160 km Radius (SOR/2005-313)" else "🇺🇸 USA — 150 Air-Mile (49 CFR § 395.1(e)(1))",
+                        value = if (currentSettings.isCanada()) currentStrings.settingsJurisdictionDropdownCanada else currentStrings.settingsJurisdictionDropdownUs,
                         onValueChange = {},
                         readOnly = true,
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = countryDropdownExpanded) },
@@ -2934,7 +2934,7 @@ fun SettingsScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = "US WEEKLY ON-DUTY CYCLE RULE (49 CFR § 395.3(b))",
+                            text = currentStrings.settingsUsWeeklyCycleTitle,
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = AmberSafety500
                         )
@@ -2952,7 +2952,7 @@ fun SettingsScreen(
                                 },
                                 label = {
                                     Text(
-                                        text = "70 Hours / 8 Days (7-day carrier)",
+                                        text = currentStrings.settingsCycle70h8dChip,
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = if (is70h) FontWeight.Bold else FontWeight.Normal)
                                     )
                                 },
@@ -2968,7 +2968,7 @@ fun SettingsScreen(
                                 },
                                 label = {
                                     Text(
-                                        text = "60 Hours / 7 Days",
+                                        text = currentStrings.settingsCycle60h7dChip,
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = if (is60h) FontWeight.Bold else FontWeight.Normal)
                                     )
                                 },
@@ -2989,7 +2989,7 @@ fun SettingsScreen(
                         .padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                SettingsRegulationInfoBox(currentSettings)
+                SettingsRegulationInfoBox(currentSettings, currentStrings)
                 }
             }
         }
@@ -3157,7 +3157,7 @@ fun SettingsScreen(
                                     .padding(horizontal = 6.dp, vertical = 2.dp)
                             ) {
                                 Text(
-                                    text = if (isHomeTerminalThemeSelected) "Home Terminal" else if (isCustomPreset) "Custom Solar" else (matchedPreset?.name ?: "Custom Solar"),
+                                    text = if (isHomeTerminalThemeSelected) currentStrings.designatedHomeTerminal else if (isCustomPreset) currentStrings.solarBadgeCustomSolar else (matchedPreset?.localizedName(currentStrings) ?: currentStrings.solarBadgeCustomSolar),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = AmberSafety500,
                                     fontWeight = FontWeight.Bold,
@@ -3194,13 +3194,13 @@ fun SettingsScreen(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = if (sunTimes.isDaylight) "DAYLIGHT ACTIVE — Light Theme Applied" else "NIGHT ACTIVE — OLED Dark Theme Applied",
+                                    text = if (sunTimes.isDaylight) currentStrings.solarDaylightActiveBanner else currentStrings.solarNightActiveBanner,
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.ExtraBold),
                                     color = if (sunTimes.isDaylight) AmberSafety500 else MaterialTheme.colorScheme.onSurface
                                 )
                             }
                             Text(
-                                text = "Solar GPS: ${sunTimes.locationFormatted} • Location: ${if (isHomeTerminalThemeSelected) "Home Terminal" else if (isCustomPreset) "Custom" else (matchedPreset?.name ?: "Custom")}",
+                                text = String.format(currentStrings.solarGpsStatusFormat, sunTimes.locationFormatted, if (isHomeTerminalThemeSelected) currentStrings.designatedHomeTerminal else if (isCustomPreset) currentStrings.solarLocationCustomPreset else (matchedPreset?.localizedName(currentStrings) ?: currentStrings.solarLocationCustomPreset)),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -3208,14 +3208,14 @@ fun SettingsScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Text("☀️ Sunrise: ${sunTimes.sunriseFormatted}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-                                Text("🌙 Sunset: ${sunTimes.sunsetFormatted}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+                                Text(String.format(currentStrings.solarSunriseFormat, sunTimes.sunriseFormatted), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+                                Text(String.format(currentStrings.solarSunsetFormat, sunTimes.sunsetFormatted), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                             }
 
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
 
                             Text(
-                                text = "Solar Location Preset (East to West by Time Zone):",
+                                text = currentStrings.solarPresetHeaderLabel,
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -3228,12 +3228,12 @@ fun SettingsScreen(
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 val currentPresetLabel = if (isHomeTerminalThemeSelected) {
-                                    "📍 Home Terminal (${String.format(Locale.US, "%.5f", currentNoaaLat)}°N, ${String.format(Locale.US, "%.5f", kotlin.math.abs(currentNoaaLng))}°W)"
+                                    String.format(Locale.US, currentStrings.solarHomeTerminalCoordsFormat, currentStrings.designatedHomeTerminal, currentNoaaLat, kotlin.math.abs(currentNoaaLng))
                                 } else if (matchedPreset != null) {
                                     val flag = if (matchedPreset.country.equals("Canada", ignoreCase = true)) "🇨🇦" else "🇺🇸"
-                                    "$flag ${matchedPreset.name} (${matchedPreset.timeZoneGroup})"
+                                    "$flag ${matchedPreset.localizedName(currentStrings)} (${matchedPreset.localizedTimeZoneGroup(currentStrings)})"
                                 } else {
-                                    "📍 Custom Coordinates (${String.format(Locale.US, "%.5f", currentNoaaLat)}°N, ${String.format(Locale.US, "%.5f", kotlin.math.abs(currentNoaaLng))}°W)"
+                                    String.format(Locale.US, currentStrings.solarCustomCoordsFormat, currentNoaaLat, kotlin.math.abs(currentNoaaLng))
                                 }
 
                                 OutlinedTextField(
@@ -3262,7 +3262,7 @@ fun SettingsScreen(
                                             .padding(horizontal = 14.dp, vertical = 6.dp)
                                     ) {
                                         Text(
-                                            text = "DESIGNATED HOME TERMINAL",
+                                            text = currentStrings.designatedHomeTerminal.uppercase(),
                                             style = MaterialTheme.typography.labelSmall.copy(
                                                 fontWeight = FontWeight.ExtraBold,
                                                 letterSpacing = 0.5.sp
@@ -3283,12 +3283,12 @@ fun SettingsScreen(
                                             ) {
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     Text(
-                                                        text = "📍 Home Terminal",
+                                                        text = "📍 ${currentStrings.designatedHomeTerminal}",
                                                         fontWeight = if (isHomeTerminalThemeSelected) FontWeight.Bold else FontWeight.Normal,
                                                         color = if (isHomeTerminalThemeSelected) EmeraldOnDuty else MaterialTheme.colorScheme.onSurface
                                                     )
                                                     Text(
-                                                        text = "${String.format(Locale.US, "%.5f", displayTermLat)}°N, ${String.format(Locale.US, "%.5f", kotlin.math.abs(displayTermLng))}°W • Stored Terminal",
+                                                        text = "${String.format(Locale.US, "%.5f", displayTermLat)}°N, ${String.format(Locale.US, "%.5f", kotlin.math.abs(displayTermLng))}°W • ${currentStrings.solarStoredTerminalSuffix}",
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                                     )
@@ -3320,7 +3320,7 @@ fun SettingsScreen(
                                             )
                                             viewModel.updateDriverSettings(updated)
                                             saveSuccessMessage = null
-                                            geocodeStatusMessage = "NOAA solar theme location set to Home Terminal (${String.format(Locale.US, "%.5f", termLat)}°N, ${String.format(Locale.US, "%.5f", kotlin.math.abs(termLng))}°W)."
+                                            geocodeStatusMessage = String.format(Locale.US, currentStrings.solarPresetStatusMessageFormat, currentStrings.designatedHomeTerminal, termLat, kotlin.math.abs(termLng))
                                             solarPresetDropdownExpanded = false
                                         },
                                         modifier = Modifier.testTag("preset_home_terminal")
@@ -3337,7 +3337,7 @@ fun SettingsScreen(
                                                 .padding(horizontal = 14.dp, vertical = 6.dp)
                                         ) {
                                             Text(
-                                                text = "${category.timeZoneName.uppercase()} (${category.timeZoneOffsetLabel})",
+                                                text = "${category.localizedTimeZoneName(currentStrings).uppercase()} (${category.timeZoneOffsetLabel})",
                                                 style = MaterialTheme.typography.labelSmall.copy(
                                                     fontWeight = FontWeight.ExtraBold,
                                                     letterSpacing = 0.5.sp
@@ -3360,12 +3360,12 @@ fun SettingsScreen(
                                                     ) {
                                                         Column(modifier = Modifier.weight(1f)) {
                                                             Text(
-                                                                text = "$flag ${preset.name}",
+                                                                text = "$flag ${preset.localizedName(currentStrings)}",
                                                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                                                 color = if (isSelected) AmberSafety500 else MaterialTheme.colorScheme.onSurface
                                                             )
                                                             Text(
-                                                                text = "${preset.lat}°N, ${Math.abs(preset.lng)}°W • ${preset.country}",
+                                                                text = "${preset.lat}°N, ${Math.abs(preset.lng)}°W • ${preset.localizedCountry(currentStrings)}",
                                                                 style = MaterialTheme.typography.bodySmall,
                                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                                             )
@@ -3393,7 +3393,7 @@ fun SettingsScreen(
                                                     )
                                                     viewModel.updateDriverSettings(updated)
                                                     saveSuccessMessage = null
-                                                    geocodeStatusMessage = "NOAA solar theme location set to ${preset.name} (${preset.lat}°N, ${preset.lng}°W)."
+                                                    geocodeStatusMessage = String.format(Locale.US, currentStrings.solarPresetStatusMessageFormat, preset.localizedName(currentStrings), preset.lat, Math.abs(preset.lng))
                                                     solarPresetDropdownExpanded = false
                                                 },
                                                 modifier = Modifier.testTag(cleanTag)
@@ -3456,7 +3456,7 @@ fun SettingsScreen(
                                     )
                                     viewModel.updateDriverSettings(updated)
                                     saveSuccessMessage = null
-                                    geocodeStatusMessage = "Imported Home Terminal coordinates (${String.format(Locale.US, "%.5f", termLat)}°N, ${String.format(Locale.US, "%.5f", kotlin.math.abs(termLng))}°W) into NOAA solar theme."
+                                    geocodeStatusMessage = String.format(Locale.US, currentStrings.solarImportedTerminalStatusFormat, termLat, kotlin.math.abs(termLng))
                                 },
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -3469,7 +3469,7 @@ fun SettingsScreen(
                                 val displayTermLat = terminalLatitude.toDoubleOrNull() ?: currentSettings.terminalLatitude
                                 val displayTermLng = terminalLongitude.toDoubleOrNull() ?: currentSettings.terminalLongitude
                                 Text(
-                                    text = "Use Home Terminal Coordinates (${String.format(Locale.US, "%.5f", displayTermLat)}°N, ${String.format(Locale.US, "%.5f", kotlin.math.abs(displayTermLng))}°W)",
+                                    text = String.format(Locale.US, currentStrings.solarUseHomeTerminalCoordsFormat, displayTermLat, kotlin.math.abs(displayTermLng)),
                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 13.sp),
                                     textAlign = TextAlign.Center,
                                     maxLines = 2
@@ -3495,7 +3495,7 @@ fun SettingsScreen(
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = "Using stored Home Terminal coordinates for Auto Theme",
+                                        text = currentStrings.solarUsingStoredHomeTerminalNotice,
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = EmeraldOnDuty
                                     )
@@ -3506,12 +3506,12 @@ fun SettingsScreen(
                                 Text(
                                     text = geocodeStatusMessage!!,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = if (geocodeStatusMessage!!.startsWith("Imported") || geocodeStatusMessage!!.startsWith("NOAA solar")) EmeraldOnDuty else AmberSafety500
+                                    color = EmeraldOnDuty
                                 )
                             }
 
                             Text(
-                                text = "NOAA solar coordinates are used strictly for sunrise/sunset theme switching and never modify your Home Terminal coordinates.",
+                                text = currentStrings.solarCoordsDisclaimer,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -3712,7 +3712,7 @@ fun SettingsScreen(
                             val availablePresets = if (isEditingDay) CustomThemePalette.DAY_THEME_PRESETS else CustomThemePalette.NIGHT_THEME_PRESETS
 
                             val matchedWholePreset = availablePresets.find { it.palette == activePalette }
-                            val currentPresetLabel = matchedWholePreset?.name ?: if (isEditingDay) "Custom Daylight Palette" else "Custom Night Palette"
+                            val currentPresetLabel = matchedWholePreset?.localizedName(currentStrings) ?: if (isEditingDay) currentStrings.customDaylightPaletteName else currentStrings.customNightPaletteName
 
                             var wholeThemeDropdownExpanded by remember { mutableStateOf(false) }
 
@@ -3760,12 +3760,12 @@ fun SettingsScreen(
                                                     ) {
                                                         Column(modifier = Modifier.weight(1f)) {
                                                             Text(
-                                                                text = preset.name,
+                                                                text = preset.localizedName(currentStrings),
                                                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                                                 color = if (isSelected) AmberSafety500 else MaterialTheme.colorScheme.onSurface
                                                             )
                                                             Text(
-                                                                text = preset.description,
+                                                                text = preset.localizedDescription(currentStrings),
                                                                 style = MaterialTheme.typography.bodySmall,
                                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                                             )
@@ -3865,7 +3865,7 @@ fun SettingsScreen(
 
                             // Individual Color Element Customizer Header
                             Text(
-                                text = "Customize Individual UI Elements (" + (if (isEditingDay) "Day" else "Night") + "):",
+                                text = String.format(currentStrings.customizeIndividualElementsFormat, if (isEditingDay) currentStrings.themeDayLabel else currentStrings.themeNightLabel),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -3931,7 +3931,7 @@ fun SettingsScreen(
                                         }
                                         Icon(
                                             imageVector = Icons.Default.Edit,
-                                            contentDescription = "Edit ${cat.label}",
+                                            contentDescription = String.format(currentStrings.editColorCategoryDescFormat, cat.label),
                                             tint = AmberSafety500,
                                             modifier = Modifier.size(18.dp)
                                         )
@@ -4046,7 +4046,7 @@ fun SettingsScreen(
                 Button(
                     onClick = {
                         if (newCarrierName.isBlank()) {
-                            addCarrierError = "Carrier name is required"
+                            addCarrierError = currentStrings.wizardErrorCarrierNameRequired
                         } else if (newCarrierUsdot.isBlank()) {
                             addCarrierError = currentStrings.carrierUsdotRequiredError
                         } else {
@@ -4256,7 +4256,7 @@ fun SettingsScreen(
     if (pinPromptForSwitchTarget != null) {
         val target = pinPromptForSwitchTarget!!
         ProfilePinDialog(
-            title = String.format(currentStrings.profileEnterPinForTitle, target.driverName.ifBlank { "Driver #${target.id}" }),
+            title = String.format(currentStrings.profileEnterPinForTitle, target.driverName.ifBlank { String.format(currentStrings.activeDriverChipFormat, target.id) }),
             subtitle = currentStrings.profileProtectedSubtitle,
             expectedPin = target.pinCode,
             strings = currentStrings,

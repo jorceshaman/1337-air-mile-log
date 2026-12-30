@@ -31,6 +31,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
+        android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
         <receiver
@@ -43,7 +44,7 @@
             android:stopWithTask="false">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Commercial motor vehicle driver duty status compliance tracking, statutory 14-hour duty window countdown, and 10-hour rest reset monitoring under 49 CFR Part 395" />
+                android:value="@string/fgs_special_use_subtype" />
         </service>
         <activity
             android:name=".MainActivity"

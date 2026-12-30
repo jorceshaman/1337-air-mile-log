@@ -46,3 +46,11 @@ Thumbs.db
 
 # Ensure Gradle wrapper JAR is never ignored
 !gradle/wrapper/gradle-wrapper.jar
+
+# i18n local translation memory
+tools/i18n/.translation_cache.sqlite*
+tools/i18n/.env*
+tools/i18n/*secret*
+tools/i18n/*.key
+__pycache__/
+*.py[cod]

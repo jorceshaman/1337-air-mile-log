@@ -77,7 +77,7 @@ fun ProfileSwitcherDialog(
     if (showPinDialogForProfile != null) {
         val target = showPinDialogForProfile!!
         ProfilePinDialog(
-            title = String.format(strings.profileEnterPinForTitle, target.driverName.ifBlank { "Driver #${target.id}" }),
+            title = String.format(strings.profileEnterPinForTitle, target.driverName.ifBlank { String.format(strings.activeDriverChipFormat, target.id) }),
             subtitle = strings.profileProtectedSubtitle,
             expectedPin = target.pinCode,
             strings = strings,
@@ -225,7 +225,7 @@ fun ProfileSwitcherDialog(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(
-                                            text = profile.driverName.ifBlank { "Driver #${profile.id}" },
+                                            text = profile.driverName.ifBlank { String.format(strings.activeDriverChipFormat, profile.id) },
                                             style = MaterialTheme.typography.titleSmall,
                                             fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.SemiBold,
                                             maxLines = 1,
@@ -235,7 +235,7 @@ fun ProfileSwitcherDialog(
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Icon(
                                                 imageVector = Icons.Default.Lock,
-                                                contentDescription = "PIN Protected",
+                                                contentDescription = strings.pinProtectedDesc,
                                                 tint = AmberSafety500,
                                                 modifier = Modifier.size(14.dp)
                                             )
@@ -244,7 +244,7 @@ fun ProfileSwitcherDialog(
 
                                     if (profile.defaultTruckNumber.isNotBlank()) {
                                         Text(
-                                            text = "Truck: ${profile.defaultTruckNumber}",
+                                            text = String.format(strings.profileTruckDisplayFormat, profile.defaultTruckNumber),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -376,7 +376,7 @@ fun CreateProfileDialog(
                         errorMessage = null
                     },
                     label = { Text(strings.profileDriverNameLabel) },
-                    placeholder = { Text("e.g. John Doe") },
+                    placeholder = { Text(strings.placeholderDriverExample) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -387,7 +387,7 @@ fun CreateProfileDialog(
                     value = truck,
                     onValueChange = { truck = it },
                     label = { Text(strings.profileTruckOptionalLabel) },
-                    placeholder = { Text("e.g. Unit 408") },
+                    placeholder = { Text(strings.placeholderTruckUnitExample) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()

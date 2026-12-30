@@ -168,7 +168,7 @@ fun ProfileMergeDialog(
                     onExpandedChange = { sourceDropdownExpanded = !sourceDropdownExpanded }
                 ) {
                     OutlinedTextField(
-                        value = "${sourceProfile?.driverName?.ifBlank { "Driver #${sourceProfile.id}" }} ${if (sourceProfile?.pinCode?.isNotBlank() == true) "🔒" else ""}",
+                        value = "${sourceProfile?.let { it.driverName.ifBlank { String.format(strings.activeDriverChipFormat, it.id) } }.orEmpty()} ${if (sourceProfile?.pinCode?.isNotBlank() == true) "🔒" else ""}",
                         onValueChange = {},
                         readOnly = true,
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = sourceDropdownExpanded) },
@@ -185,7 +185,7 @@ fun ProfileMergeDialog(
                             DropdownMenuItem(
                                 text = {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(p.driverName.ifBlank { "Driver #${p.id}" })
+                                        Text(p.driverName.ifBlank { String.format(strings.activeDriverChipFormat, p.id) })
                                         if (p.pinCode.isNotBlank()) {
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(14.dp), tint = AmberSafety500)
@@ -239,7 +239,7 @@ fun ProfileMergeDialog(
                     onExpandedChange = { destDropdownExpanded = !destDropdownExpanded }
                 ) {
                     OutlinedTextField(
-                        value = "${destProfile?.driverName?.ifBlank { "Driver #${destProfile.id}" }} ${if (destProfile?.pinCode?.isNotBlank() == true) "🔒" else ""}",
+                        value = "${destProfile?.let { it.driverName.ifBlank { String.format(strings.activeDriverChipFormat, it.id) } }.orEmpty()} ${if (destProfile?.pinCode?.isNotBlank() == true) "🔒" else ""}",
                         onValueChange = {},
                         readOnly = true,
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = destDropdownExpanded) },
@@ -256,7 +256,7 @@ fun ProfileMergeDialog(
                             DropdownMenuItem(
                                 text = {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(p.driverName.ifBlank { "Driver #${p.id}" })
+                                        Text(p.driverName.ifBlank { String.format(strings.activeDriverChipFormat, p.id) })
                                         if (p.pinCode.isNotBlank()) {
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(14.dp), tint = AmberSafety500)
@@ -302,15 +302,15 @@ fun ProfileMergeDialog(
             Button(
                 onClick = {
                     if (sourceProfileId == destinationProfileId) {
-                        errorMessage = "Source and Destination profiles must be different."
+                        errorMessage = strings.mergeErrorSameProfile
                         return@Button
                     }
                     if (sourceProfile?.pinCode?.isNotBlank() == true && sourcePinInput.isBlank()) {
-                        errorMessage = "Please enter the PIN for the source profile."
+                        errorMessage = strings.mergeErrorSourcePinRequired
                         return@Button
                     }
                     if (destProfile?.pinCode?.isNotBlank() == true && destPinInput.isBlank()) {
-                        errorMessage = "Please enter the PIN for the destination profile."
+                        errorMessage = strings.mergeErrorDestPinRequired
                         return@Button
                     }
 
@@ -324,10 +324,10 @@ fun ProfileMergeDialog(
                     ) { success, msg ->
                         isMerging = false
                         if (success) {
-                            onMergeCompleted(msg ?: "Profiles successfully merged")
+                            onMergeCompleted(msg ?: strings.mergeSuccessDefault)
                             onDismiss()
                         } else {
-                            errorMessage = msg ?: "Merge failed. Please check PIN(s)."
+                            errorMessage = msg ?: strings.mergeErrorFailedDefault
                         }
                     }
                 },

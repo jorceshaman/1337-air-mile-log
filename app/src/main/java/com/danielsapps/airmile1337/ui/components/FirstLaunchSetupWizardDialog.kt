@@ -352,11 +352,15 @@ fun FirstLaunchSetupWizardDialog(
         when (currentStep) {
             2 -> {
                 if (driverNameInput.isBlank()) {
-                    stepValidationError = "Please enter your Driver Legal Name to comply with 49 CFR § 395.8(c)."
+                    stepValidationError = if (selectedCountry == DriverSettingsEntity.COUNTRY_CANADA) {
+                        strings.wizardErrorDriverNameRequiredCanada
+                    } else {
+                        strings.wizardErrorDriverNameRequiredUs
+                    }
                     return
                 }
                 if (terminalAddressInput.isBlank()) {
-                    stepValidationError = "Please enter your Home Terminal reporting address."
+                    stepValidationError = strings.wizardErrorTerminalAddressRequired
                     return
                 }
                 currentStep++
@@ -811,7 +815,7 @@ fun FirstLaunchSetupWizardDialog(
                                         stepValidationError = null
                                     },
                                     label = { Text(strings.wizardDriverNameRequired) },
-                                    placeholder = { Text("e.g. John Doe") },
+                                    placeholder = { Text(strings.placeholderDriverExample) },
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth().testTag("wizard_input_driver_name")
                                 )
@@ -827,7 +831,7 @@ fun FirstLaunchSetupWizardDialog(
                                         }
                                     },
                                     label = { Text(strings.wizardTerminalAddressRequired) },
-                                    placeholder = { Text(if (selectedCountry == DriverSettingsEntity.COUNTRY_CANADA) "e.g. 1000 Intermodal Dr, Brampton, ON" else "e.g. 1200 Clark Ave, Detroit, MI") },
+                                    placeholder = { Text(if (selectedCountry == DriverSettingsEntity.COUNTRY_CANADA) strings.placeholderTerminalAddressCanada else strings.placeholderTerminalAddressUs) },
                                     maxLines = 2,
                                     modifier = Modifier.fillMaxWidth().testTag("wizard_input_terminal_address")
                                 )
@@ -844,9 +848,9 @@ fun FirstLaunchSetupWizardDialog(
                                                     terminalLng = roundedLng
                                                     val autoZone = TerminalPresets.detectTimeZoneId(terminalAddressInput, roundedLat, roundedLng)
                                                     if (autoZone != null) lockedTimeZoneId = autoZone
-                                                    gpsStatusFeedback = String.format(Locale.US, "GPS Fix: %.5f°N, %.5f°W (%s)", roundedLat, kotlin.math.abs(roundedLng), effectiveTimeZoneId)
+                                                    gpsStatusFeedback = String.format(Locale.US, strings.wizardGpsFixFormat, roundedLat, kotlin.math.abs(roundedLng), effectiveTimeZoneId)
                                                 } else {
-                                                    gpsStatusFeedback = "GPS unavailable — please enter your actual terminal address above."
+                                                    gpsStatusFeedback = strings.wizardGpsUnavailableMessage
                                                 }
                                             }
                                         },
@@ -920,7 +924,7 @@ fun FirstLaunchSetupWizardDialog(
                                         value = defaultTruckInput,
                                         onValueChange = { defaultTruckInput = it },
                                         label = { Text(strings.wizardDefaultTruckOptional) },
-                                        placeholder = { Text("Unit 101") },
+                                        placeholder = { Text(strings.placeholderTruckUnitExample) },
                                         singleLine = true,
                                         modifier = Modifier.fillMaxWidth().testTag("wizard_input_default_truck")
                                     )
@@ -928,7 +932,7 @@ fun FirstLaunchSetupWizardDialog(
                                         value = defaultTrailerInput,
                                         onValueChange = { defaultTrailerInput = it },
                                         label = { Text(strings.wizardDefaultTrailerOptional) },
-                                        placeholder = { Text("Van 53") },
+                                        placeholder = { Text(strings.placeholderTrailerUnit) },
                                         singleLine = true,
                                         modifier = Modifier.fillMaxWidth().testTag("wizard_input_default_trailer")
                                     )
@@ -964,9 +968,9 @@ fun FirstLaunchSetupWizardDialog(
                                                 Icon(Icons.Default.Business, contentDescription = null, tint = if (isSelected) AmberSafety500 else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
                                                 Spacer(modifier = Modifier.width(8.dp))
                                                 Column {
-                                                    Text(carrier.carrierName.ifBlank { "Carrier" }, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
+                                                    Text(carrier.carrierName.ifBlank { strings.carrierLabel }, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
                                                     Text(
-                                                        text = if (selectedCountry == DriverSettingsEntity.COUNTRY_CANADA) "NSC/CVOR: ${carrier.usdotNumber}" else "USDOT: ${carrier.usdotNumber}",
+                                                        text = if (selectedCountry == DriverSettingsEntity.COUNTRY_CANADA) String.format(strings.carrierNumberShortPrefixCanadaFormat, carrier.usdotNumber) else String.format(strings.carrierNumberShortPrefixUsFormat, carrier.usdotNumber),
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                                     )
@@ -1001,7 +1005,7 @@ fun FirstLaunchSetupWizardDialog(
                                                     carrierErrorMessage = null
                                                 },
                                                 label = { Text(strings.wizardCarrierNameRequired) },
-                                                placeholder = { Text("e.g. Acme Transport LLC") },
+                                                placeholder = { Text(strings.placeholderCarrierName) },
                                                 singleLine = true,
                                                 modifier = Modifier.fillMaxWidth().testTag("wizard_input_new_carrier_name")
                                             )
@@ -1012,7 +1016,7 @@ fun FirstLaunchSetupWizardDialog(
                                                     carrierErrorMessage = null
                                                 },
                                                 label = { Text(strings.wizardCarrierNumberRequired) },
-                                                placeholder = { Text("e.g. 1234567") },
+                                                placeholder = { Text(strings.placeholderCarrierNumber) },
                                                 singleLine = true,
                                                 modifier = Modifier.fillMaxWidth().testTag("wizard_input_new_carrier_usdot")
                                             )
@@ -1020,7 +1024,7 @@ fun FirstLaunchSetupWizardDialog(
                                                 value = newCarrierBase,
                                                 onValueChange = { newCarrierBase = it },
                                                 label = { Text(strings.wizardCarrierBaseOptional) },
-                                                placeholder = { Text(terminalAddressInput.ifBlank { "City, State" }) },
+                                                placeholder = { Text(terminalAddressInput.ifBlank { strings.placeholderCityState }) },
                                                 singleLine = true,
                                                 modifier = Modifier.fillMaxWidth().testTag("wizard_input_new_carrier_base")
                                             )
@@ -1359,8 +1363,8 @@ fun FirstLaunchSetupWizardDialog(
                                                 Icon(Icons.Default.Assignment, contentDescription = null, tint = AmberSafety500, modifier = Modifier.size(20.dp))
                                                 Spacer(modifier = Modifier.width(8.dp))
                                                 Column {
-                                                    Text("Show DVIR Tab on Bottom Navigation Bar", fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
-                                                    Text("Pin DVIR icon to bottom bar (accessible anytime in HOS > DVIR)", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                    Text(strings.settingsShowDvirNavTitle, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
+                                                    Text(strings.settingsShowDvirNavSubtitle, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                                 }
                                             }
                                             Switch(

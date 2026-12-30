@@ -766,70 +766,67 @@ class ExampleUnitTest {
   }
 
   @Test
-  fun `all 60 languages pass String format compatibility across all format strings`() {
+  fun `all 60 languages pass String format compatibility and exact placeholder parity`() {
     val stringGetters = AppStrings::class.java.methods
       .filter { it.parameterTypes.isEmpty() && it.name.startsWith("get") && it.name != "getClass" && it.returnType == String::class.java }
       .associateBy { it.name.removePrefix("get").replaceFirstChar { c -> c.lowercase(java.util.Locale.ROOT) } }
 
-    val extraFormatKeys = setOf(
-      "wizardCabSetupTitle",
-      "wizardSamsungDesc",
-      "profileEnterPinForTitle",
-      "samsungPriorityDialogMessage",
-      "backgroundStatusSavedMinAgo",
-      "backgroundStatusSavedHrsMinAgo",
-      "backgroundStatusSavedAgo",
-      "restRequiredBeforeNextShift",
-      "restTimeLeft",
-      "rollingDaysTitle",
-      "precedingDaysTitle",
-      "activeShiftDaysLogged",
-      "dashboardTrailerPrefix",
-      "exemption8in30Status",
-      "exemption16hIneligible",
-      "fuelErrorQuantity",
-      "fuelExportError",
-      "fuelDeleteDialogText",
-      "fuelUnitNumberPrefix",
-      "payWeeksAgo",
-      "payWeeksAhead",
-      "fileDeleteConfirmMessage",
-      "dvirReportsCount",
-      "unloggedDaysPrompt",
-      "offDutyAutoLoggedToast"
-    )
-
-    // Regex matching real printf specifiers (ignoring %%)
-    val specifierRegex = Regex("""%(?!%)(?:\d+\$)?[-#+ 0,(]*(?:\d+)?(?:\.\d+)?([a-zA-Z])""")
+    // Match real printf specifiers (ignoring %%, no space flag so "100% Compliant" prose isn't misread)
+    val specifierRegex = Regex("""%(?!%)(?:\d+\$)?[-#+0,(]*(?:\d+)?(?:\.\d+)?([sdfxoegacbhnSDFXOEGACBHN])""")
+    val braceRegex = Regex("""\{\d+\}""")
     val en = com.danielsapps.airmile1337.util.EnglishStrings
 
-    val formatSpecsByKey = mutableMapOf<String, List<Any>>()
+    fun extractPrintfTypes(value: String): List<String> =
+      specifierRegex.findAll(value).map { it.groupValues[1].lowercase(java.util.Locale.ROOT) }.sorted().toList()
+
+    fun extractBracePlaceholders(value: String): List<String> =
+      braceRegex.findAll(value).map { it.value }.sorted().toList()
+
+    fun hasStrayUnescapedPercent(value: String): Boolean {
+      val stripped = value.replace("%%", "").replace(specifierRegex, "")
+      return stripped.contains('%')
+    }
+
+    val formatSpecsByKey = mutableMapOf<String, Pair<List<String>, List<Any>>>()
+    val braceSpecsByKey = mutableMapOf<String, List<String>>()
+
     for ((key, getter) in stringGetters) {
       val enVal = getter.invoke(en) as String
-      val isFormatKey = (key.endsWith("Format") && key != "colorWheelRgbFormat") || key in extraFormatKeys
-      if (!isFormatKey) continue
-
-      val args = mutableListOf<Any>()
-      for (match in specifierRegex.findAll(enVal)) {
-        val conv = match.groupValues[1].lowercase()
-        when (conv) {
-          "d", "x", "o" -> args.add(42)
-          "f", "e", "g", "a" -> args.add(123.4)
-          else -> args.add("SampleText")
+      val printfTypes = extractPrintfTypes(enVal)
+      val braceTokens = extractBracePlaceholders(enVal)
+      val isFormatKey = (key.endsWith("Format") && key != "colorWheelRgbFormat") || printfTypes.isNotEmpty()
+      if (isFormatKey) {
+        val args = mutableListOf<Any>()
+        for (match in specifierRegex.findAll(enVal)) {
+          when (match.groupValues[1].lowercase(java.util.Locale.ROOT)) {
+            "d", "x", "o" -> args.add(42)
+            "f", "e", "g", "a" -> args.add(123.4)
+            else -> args.add("SampleText")
+          }
         }
+        formatSpecsByKey[key] = printfTypes to args
       }
-      if (key == "samsungPriorityDialogMessage" && args.isEmpty()) {
-        args.add("Duty")
+      if (braceTokens.isNotEmpty()) {
+        braceSpecsByKey[key] = braceTokens
       }
-      formatSpecsByKey[key] = args
     }
 
     val failures = mutableListOf<String>()
     for (lang in AppLocalization.getAllLanguages()) {
       val strings = AppLocalization.getStrings(lang.code)
-      for ((key, args) in formatSpecsByKey) {
+      for ((key, expectedPair) in formatSpecsByKey) {
+        val (expectedTypes, args) = expectedPair
         val getter = stringGetters[key] ?: continue
         val template = getter.invoke(strings) as String
+        val actualTypes = extractPrintfTypes(template)
+        if (actualTypes != expectedTypes) {
+          failures.add("${lang.code}.$key placeholder mismatch: expected=$expectedTypes actual=$actualTypes template='${template.take(80)}'")
+          continue
+        }
+        if (hasStrayUnescapedPercent(template)) {
+          failures.add("${lang.code}.$key has stray unescaped '%' in formatted string: '${template.take(80)}'")
+          continue
+        }
         try {
           val formatted = if (args.isEmpty()) {
             String.format(java.util.Locale.US, template)
@@ -843,9 +840,17 @@ class ExampleUnitTest {
           failures.add("${lang.code}.$key ('${template.take(80)}'): ${t.javaClass.simpleName}: ${t.message}")
         }
       }
+      for ((key, expectedBraces) in braceSpecsByKey) {
+        val getter = stringGetters[key] ?: continue
+        val template = getter.invoke(strings) as String
+        val actualBraces = extractBracePlaceholders(template)
+        if (actualBraces != expectedBraces) {
+          failures.add("${lang.code}.$key brace placeholder mismatch: expected=$expectedBraces actual=$actualBraces")
+        }
+      }
     }
 
-    assertTrue("String.format failures across 60 languages:\n${failures.joinToString("\n")}", failures.isEmpty())
+    assertTrue("String.format/placeholder failures across 60 languages:\n${failures.joinToString("\n")}", failures.isEmpty())
   }
 
   @Test
@@ -857,8 +862,70 @@ class ExampleUnitTest {
 
     val issues = mutableListOf<String>()
     val untranslatedSummary = mutableListOf<String>()
+    val verbatimMultiWordIssues = mutableListOf<String>()
+
+    val multiWordAllowlist = setOf(
+      "1337 Air Mile Log - %s",
+      "$%.2f USD / CAD",
+      "USDOT / REG: %s",
+      "🇺🇸 USA (FMCSA)",
+      "🇨🇦 Canada (NSC)",
+      "English 🇺🇸",
+      "Français 🇨🇦",
+      "Detroit (default)",
+      "City, State",
+      "Van 53",
+      "VOLUME (L)",
+      "VOLUME (GAL)",
+      "TOTAL LITRES",
+      "TOTAL GALLONS",
+      "TOTAL: %s",
+      "Dist: %d km",
+      "Miles: %d mi",
+      "PDFs (%d)",
+      "CSVs (%d)",
+      "PDF (%d)",
+      "CSV (%d)",
+      "NOAA Lat (°N)",
+      "NOAA Lng (°W)",
+      "Status: %s",
+      "Note: %s",
+      "Page %d",
+      "%d Min",
+      "%s / %s max",
+      "URGENT < 1H",
+      "$ / Litre",
+      "$ / Gallon",
+      "1 Minute (Default)",
+      "1 Minute (Standard)",
+      "Version %s (Build %d)",
+      "Version %1\$s (Build %2\$d)",
+      "Odometer: %d → %d (%d %s)"
+    )
+    val acronymWords = setOf(
+      "FMCSA", "DOT", "NSC", "CVOR", "USDOT", "DVIR", "NOAA", "HOS", "GPS",
+      "OLED", "PIN", "PDF", "CSV", "BAK", "MPG", "SOR", "CFR", "USD", "CAD",
+      "USA", "MIN", "MAX", "HRS", "DEF", "SAT", "OCT", "NOV", "DEC"
+    )
+    val assetsDir = java.io.File("src/main/assets/languages")
+    assertTrue("Expected assets/languages directory at ${assetsDir.absolutePath}", assetsDir.isDirectory)
 
     for (lang in bundled) {
+      val jsonFile = java.io.File(assetsDir, "${lang.code}.json")
+      assertTrue("Missing asset JSON file for ${lang.code}", jsonFile.isFile)
+      val rawJson = jsonFile.readText(Charsets.UTF_8)
+      fun readTopLevelField(field: String): String =
+        Regex(""""$field"\s*:\s*"((?:\\.|[^"\\])*)"""").find(rawJson)?.groupValues?.get(1) ?: ""
+      for (metaKey in listOf("language_code", "language_name", "flag_emoji")) {
+        if (readTopLevelField(metaKey).isBlank()) {
+          issues.add("${lang.code}: blank top-level metadata '$metaKey'")
+        }
+      }
+      val declaredCode = readTopLevelField("language_code")
+      if (declaredCode != lang.code) {
+        issues.add("${lang.code}: language_code='$declaredCode' mismatch")
+      }
+
       val map = AssetLanguageManager.getTranslations(null, lang.code)
       val missing = expectedKeys.filter { map[it].isNullOrBlank() }
       val extra = map.keys.filter { !expectedKeys.contains(it) }
@@ -872,20 +939,36 @@ class ExampleUnitTest {
         issues.add("${lang.code}: has 'language_name' inside translations map")
       }
 
-      // Check how many strings remain identical to English (allow short codes/badges/brand strings like OK, DOT, DVIR, USD, etc.)
+      // Check how many strings remain identical to English
       val identicalCount = expectedKeys.count { key ->
         val translated = map[key]
         val english = en[key]
         translated != null && english != null && translated == english && english.length > 6 && !english.startsWith("1337")
       }
       val translatedRatio = 1.0 - (identicalCount.toDouble() / expectedKeys.size.toDouble())
-      if (translatedRatio < 0.85) {
+      if (translatedRatio < 0.90) {
         untranslatedSummary.add("${lang.code}: identicalLongStrings=$identicalCount/${expectedKeys.size} (${String.format(java.util.Locale.US, "%.1f", translatedRatio * 100)}%)")
+      }
+
+      // Guard against verbatim untranslated multi-word English prose strings
+      for (key in expectedKeys) {
+        val translated = map[key]?.trim() ?: continue
+        val english = en[key]?.trim() ?: continue
+        if (translated == english && english.contains(' ') && !english.startsWith("e.g.") && english !in multiWordAllowlist) {
+          val substantiveWords = Regex("""[A-Za-z]{3,}""").findAll(english)
+            .map { it.value }
+            .filter { it.uppercase(java.util.Locale.ROOT) !in acronymWords }
+            .toList()
+          if (substantiveWords.size >= 2) {
+            verbatimMultiWordIssues.add("${lang.code}.$key = '$english'")
+          }
+        }
       }
     }
 
     assertTrue("JSON schema/completeness issues:\n${issues.joinToString("\n")}", issues.isEmpty())
-    assertTrue("Languages with low translation ratio (<85%):\n${untranslatedSummary.joinToString("\n")}", untranslatedSummary.isEmpty())
+    assertTrue("Languages with low translation ratio (<90%):\n${untranslatedSummary.joinToString("\n")}", untranslatedSummary.isEmpty())
+    assertTrue("Untranslated multi-word English strings found:\n${verbatimMultiWordIssues.joinToString("\n")}", verbatimMultiWordIssues.isEmpty())
   }
 
   @Test

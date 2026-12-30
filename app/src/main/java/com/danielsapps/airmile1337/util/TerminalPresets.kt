@@ -7,13 +7,39 @@ data class TerminalPreset(
     val lng: Double,
     val timeZoneGroup: String = "Eastern Time Zone",
     val country: String = "USA"
-)
+) {
+    fun localizedName(strings: AppStrings): String =
+        if (name == "Detroit (default)") strings.presetDetroitDefault else name
+
+    fun localizedCountry(strings: AppStrings): String =
+        if (country.equals("Canada", ignoreCase = true)) strings.countryCanadaName else strings.countryUsaName
+
+    fun localizedTimeZoneGroup(strings: AppStrings): String = when {
+        timeZoneGroup.contains("Atlantic", ignoreCase = true) -> strings.timeZoneAtlantic
+        timeZoneGroup.contains("Eastern", ignoreCase = true) -> strings.timeZoneEastern
+        timeZoneGroup.contains("Central", ignoreCase = true) -> strings.timeZoneCentral
+        timeZoneGroup.contains("Mountain", ignoreCase = true) -> strings.timeZoneMountain
+        timeZoneGroup.contains("Pacific", ignoreCase = true) -> strings.timeZonePacific
+        timeZoneGroup.contains("Alaska", ignoreCase = true) || timeZoneGroup.contains("Yukon", ignoreCase = true) -> strings.timeZoneAlaskaYukon
+        else -> timeZoneGroup
+    }
+}
 
 data class TimeZoneCategory(
     val timeZoneName: String,
     val timeZoneOffsetLabel: String,
     val presets: List<TerminalPreset>
-)
+) {
+    fun localizedTimeZoneName(strings: AppStrings): String = when {
+        timeZoneName.contains("Atlantic", ignoreCase = true) -> strings.timeZoneAtlantic
+        timeZoneName.contains("Eastern", ignoreCase = true) -> strings.timeZoneEastern
+        timeZoneName.contains("Central", ignoreCase = true) -> strings.timeZoneCentral
+        timeZoneName.contains("Mountain", ignoreCase = true) -> strings.timeZoneMountain
+        timeZoneName.contains("Pacific", ignoreCase = true) -> strings.timeZonePacific
+        timeZoneName.contains("Alaska", ignoreCase = true) || timeZoneName.contains("Yukon", ignoreCase = true) -> strings.timeZoneAlaskaYukon
+        else -> timeZoneName
+    }
+}
 
 object TerminalPresets {
 

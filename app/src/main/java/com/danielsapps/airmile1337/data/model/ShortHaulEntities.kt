@@ -391,6 +391,12 @@ data class DvirInspectionEntity(
     val repairedAtMillis: Long = 0L
 ) {
     val normalizedType: String get() = normalizeInspectionType(inspectionType)
+    fun localizedType(strings: com.danielsapps.airmile1337.util.AppStrings): String =
+        when (normalizedType) {
+            TYPE_POST_TRIP -> strings.pdfDvirTypePostTrip
+            TYPE_PRE_TRIP -> strings.pdfDvirTypePreTrip
+            else -> inspectionType
+        }
     val isDefectResolved: Boolean
         get() = isSatisfactory || repairStatus == REPAIR_STATUS_CORRECTED || repairStatus == REPAIR_STATUS_NOT_NEEDED
 
@@ -534,11 +540,17 @@ data class DriverSettingsEntity(
     fun isCanada(): Boolean = countryMode == COUNTRY_CANADA
     fun getDistanceUnit(): String = if (isCanada()) "km" else "mi"
     fun getExemptionRadiusLabel(): String = if (isCanada()) "160 km Radius" else "150 Air-Mile (172.6 mi)"
+    fun getExemptionRadiusLabel(strings: com.danielsapps.airmile1337.util.AppStrings): String =
+        if (isCanada()) strings.exemptionRadiusCanadaLabel else strings.exemptionRadiusUsLabel
     fun getStatutoryBoundaryDistance(): Double = if (isCanada()) 160.0 else 172.6
     fun getStatutoryBoundaryUnit(): String = if (isCanada()) "km" else "mi"
     fun getRegulationCitation(): String = if (isCanada()) "SOR/2005-313 s. 77(3)" else "49 CFR § 395.1(e)(1)"
     fun getCarrierNumberLabel(): String = if (isCanada()) "NSC / CVOR / Safety Fitness #" else "USDOT Number"
+    fun getCarrierNumberLabel(strings: com.danielsapps.airmile1337.util.AppStrings): String =
+        if (isCanada()) strings.pdfCarrierNumberCanadaLabel else strings.pdfCarrierNumberUsLabel
     fun getDvirStandardLabel(): String = if (isCanada()) "NSC Standard 13 Daily Inspection" else "FMCSA § 396.11 DVIR"
+    fun getDvirStandardLabel(strings: com.danielsapps.airmile1337.util.AppStrings): String =
+        if (isCanada()) strings.pdfDvirStandardCanadaLabel else strings.pdfDvirStandardUsLabel
     fun getRequiredRestHours(): Int = if (isCanada()) 8 else 10
     fun getShiftWindowMaxMinutes(): Int = if (isCanada()) 16 * 60 else 14 * 60
     fun getMaxOnDutyMinutes(): Int = 14 * 60
@@ -589,6 +601,14 @@ data class DriverSettingsEntity(
             isCanada() -> "70h / 7-Day (NSC Cycle 1)"
             weeklyCycleRule == CYCLE_US_60H_7D -> "60h / 7-Day (§ 395.3(b)(1))"
             else -> "70h / 8-Day (§ 395.3(b)(2))"
+        }
+    }
+
+    fun getCycleLabel(strings: com.danielsapps.airmile1337.util.AppStrings): String {
+        return when {
+            isCanada() -> strings.pdfCycleCanadaLabel
+            weeklyCycleRule == CYCLE_US_60H_7D -> strings.pdfCycleUs60h7dLabel
+            else -> strings.pdfCycleUs70h8dLabel
         }
     }
 

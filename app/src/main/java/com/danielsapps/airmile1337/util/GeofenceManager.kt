@@ -24,6 +24,20 @@ enum class GeofenceLayer(val layerNumber: Int, val title: String, val pingInterv
     LAYER_4_EXCEEDED(4, "Boundary Exceeded", 45);
 
     val pingDelayMillis: Long get() = pingIntervalMinutes * 60 * 1000L
+
+    fun localizedTitle(strings: AppStrings): String = when (this) {
+        LAYER_1_TERMINAL_HUB -> strings.geofenceLayerHubTitle
+        LAYER_2_SAFE_CORRIDOR -> strings.geofenceLayerCorridorTitle
+        LAYER_3_BUFFER -> strings.geofenceLayerBufferTitle
+        LAYER_4_EXCEEDED -> strings.geofenceLayerExceededTitle
+    }
+}
+
+enum class GeofenceStatusType {
+    INACTIVE,
+    PINGING,
+    UPDATED,
+    FIX_UNAVAILABLE
 }
 
 data class GeofenceStatus(
@@ -34,6 +48,7 @@ data class GeofenceStatus(
     val lastPingTimestampMillis: Long = 0L,
     val isPinging: Boolean = false,
     val statusMessage: String = "Inactive",
+    val statusType: GeofenceStatusType = GeofenceStatusType.INACTIVE,
     val deviceLat: Double = 0.0,
     val deviceLng: Double = 0.0,
     val terminalLat: Double = 0.0,
@@ -41,6 +56,13 @@ data class GeofenceStatus(
 ) {
     val isExceeded: Boolean get() = layer == GeofenceLayer.LAYER_4_EXCEEDED || distanceMiles > maxRadiusMiles
     val distanceUnit: String get() = if (isCanada) "km" else "mi"
+
+    fun localizedStatus(strings: AppStrings): String = when (statusType) {
+        GeofenceStatusType.INACTIVE -> strings.geofenceStatusInactive
+        GeofenceStatusType.PINGING -> strings.radarPingingText
+        GeofenceStatusType.UPDATED -> strings.geofenceStatusUpdated
+        GeofenceStatusType.FIX_UNAVAILABLE -> strings.geofenceStatusFixUnavailable
+    }
 }
 
 class GeofenceManager(private val context: Context) {

@@ -1,4 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">1337 Air Mile Log</string>
-    <string name="app_version_format">Version 1.01 (Build 1)</string>
+    <string name="app_name" translatable="false">1337 Air Mile Log</string>
+    <string name="app_version_format">Version %1$s (Build %2$d)</string>
+    <string name="fgs_special_use_subtype" translatable="false">Commercial motor vehicle driver duty status compliance tracking, statutory 14-hour duty window countdown, and 10-hour rest reset monitoring under 49 CFR Part 395</string>
 </resources>

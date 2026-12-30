@@ -321,7 +321,8 @@ class ExportManager(
                         }
                     }
                 }
-                count to "Exported backup archives for $count driver profile(s)"
+                val exportStrings = AppLocalization.getStrings(exportLanguage, context)
+                count to String.format(exportStrings.backupStatusProfilesExportedFormat, count)
             }
             refreshExportedFiles()
             onResult(backedUpCount, message)

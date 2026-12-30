@@ -532,4 +532,58 @@ data class WholeThemePreset(
     val name: String,
     val description: String,
     val palette: CustomThemePalette
-)
+) {
+    fun localizedName(strings: com.danielsapps.airmile1337.util.AppStrings): String = when (id) {
+        "light_default" -> strings.presetLightDefault
+        "high_contrast_day" -> strings.presetHighContrastDay
+        "highway_cobalt_day" -> strings.presetHighwayCobaltDay
+        "inspection_emerald_day" -> strings.presetInspectionEmeraldDay
+        "fleet_slate_day" -> strings.presetFleetSlateDay
+        "rs_god_saradomin_day" -> strings.presetSaradominDay
+        "rs_god_zamorak_day" -> strings.presetZamorakDay
+        "rs_god_guthix_day" -> strings.presetGuthixDay
+        "rs_god_zaros_day" -> strings.presetZarosDay
+        "rs_god_bandos_day" -> strings.presetBandosDay
+        "rs_god_armadyl_day" -> strings.presetArmadylDay
+        "dark_oled_default" -> strings.presetDarkOledDefault
+        "high_contrast_night" -> strings.presetHighContrastNight
+        "highway_cobalt_night" -> strings.presetHighwayCobaltNight
+        "inspection_emerald_night" -> strings.presetInspectionEmeraldNight
+        "signal_orange_night" -> strings.presetSignalOrangeNight
+        "fleet_charcoal_night" -> strings.presetFleetCharcoalNight
+        "rs_god_saradomin_night" -> strings.presetSaradominNight
+        "rs_god_zamorak_night" -> strings.presetZamorakNight
+        "rs_god_guthix_night" -> strings.presetGuthixNight
+        "rs_god_zaros_night" -> strings.presetZarosNight
+        "rs_god_bandos_night" -> strings.presetBandosNight
+        "rs_god_armadyl_night" -> strings.presetArmadylNight
+        else -> name
+    }
+
+    fun localizedDescription(strings: com.danielsapps.airmile1337.util.AppStrings): String = when (id) {
+        "light_default" -> strings.presetLightDefaultDesc
+        "high_contrast_day" -> strings.presetHighContrastDayDesc
+        "highway_cobalt_day" -> strings.presetHighwayCobaltDayDesc
+        "inspection_emerald_day" -> strings.presetInspectionEmeraldDayDesc
+        "fleet_slate_day" -> strings.presetFleetSlateDayDesc
+        "rs_god_saradomin_day" -> strings.presetSaradominDayDesc
+        "rs_god_zamorak_day" -> strings.presetZamorakDayDesc
+        "rs_god_guthix_day" -> strings.presetGuthixDayDesc
+        "rs_god_zaros_day" -> strings.presetZarosDayDesc
+        "rs_god_bandos_day" -> strings.presetBandosDayDesc
+        "rs_god_armadyl_day" -> strings.presetArmadylDayDesc
+        "dark_oled_default" -> strings.presetDarkOledDefaultDesc
+        "high_contrast_night" -> strings.presetHighContrastNightDesc
+        "highway_cobalt_night" -> strings.presetHighwayCobaltNightDesc
+        "inspection_emerald_night" -> strings.presetInspectionEmeraldNightDesc
+        "signal_orange_night" -> strings.presetSignalOrangeNightDesc
+        "fleet_charcoal_night" -> strings.presetFleetCharcoalNightDesc
+        "rs_god_saradomin_night" -> strings.presetSaradominNightDesc
+        "rs_god_zamorak_night" -> strings.presetZamorakNightDesc
+        "rs_god_guthix_night" -> strings.presetGuthixNightDesc
+        "rs_god_zaros_night" -> strings.presetZarosNightDesc
+        "rs_god_bandos_night" -> strings.presetBandosNightDesc
+        "rs_god_armadyl_night" -> strings.presetArmadylNightDesc
+        else -> description
+    }
+}

@@ -78,7 +78,7 @@ data class AppFeatureItem(
     val title: String,
     val summary: String,
     val deepDetails: String,
-    val badge: String = "100% Local",
+    val badge: String,
     val icon: ImageVector = Icons.Default.CheckCircle
 )
 
@@ -412,7 +412,7 @@ fun AppFeaturesContent(
                                 ) {
                                     Icon(
                                         imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                                        contentDescription = if (isExpanded) "Collapse" else "Expand",
+                                        contentDescription = if (isExpanded) strings.collapseAll else strings.expandAll,
                                         tint = if (isExpanded) EmeraldOnDuty else MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(24.dp)
                                     )

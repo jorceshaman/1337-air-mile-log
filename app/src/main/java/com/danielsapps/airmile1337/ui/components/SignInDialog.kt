@@ -157,7 +157,7 @@ fun SignInDialog(
                                 color = if (restCheck.compliant) EmeraldOnDuty else WarningOrange
                             )
                             Text(
-                                text = String.format(Locale.US, strings.restElapsedBannerDescFormat, restCheck.offDutyHoursFormatted, requiredRestHours),
+                                text = String.format(Locale.US, strings.restElapsedBannerDescFormat, restCheck.formatOffDutyHours(strings), requiredRestHours),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

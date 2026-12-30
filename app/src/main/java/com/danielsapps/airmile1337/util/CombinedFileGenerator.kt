@@ -556,18 +556,18 @@ object CombinedFileGenerator {
             val usdotLines = wrapTextToWidth(settings.usdotNumber.ifBlank { "N/A" }, boldTextPaint, 165f, 26)
             val cycleZoneLines = wrapTextToWidth("$localizedCycleLabel • ${terminalZoneId.id}", boldTextPaint, 170f, 28)
             val auditSummaryText = buildString {
-                if (options.includeHosTimecards) append("${activeShifts.size} Shifts ($totalHoursStr)")
+                if (options.includeHosTimecards) append(String.format(reportLocale, strings.pdfMetaShiftsSummaryFormat, activeShifts.size, totalHoursStr))
                 if (options.includeDvirInspections) {
                     if (isNotEmpty()) append(" • ")
-                    append("${activeDvirs.size} DVIRs")
+                    append(String.format(reportLocale, strings.pdfMetaDvirsSummaryFormat, activeDvirs.size))
                 }
                 if (options.includePaySummaries) {
                     if (isNotEmpty()) append(" • ")
-                    append("${activePay.size} Pay Wks")
+                    append(String.format(reportLocale, strings.pdfMetaPayWeeksSummaryFormat, activePay.size))
                 }
                 if (options.includeFuelLogs) {
                     if (isNotEmpty()) append(" • ")
-                    append("${activeFuel.size} Fuel")
+                    append(String.format(reportLocale, strings.pdfMetaFuelSummaryFormat, activeFuel.size))
                 }
             }.ifBlank { String.format(reportLocale, strings.pdfAuditSummaryFormat, activeShifts.size, activeDvirs.size, totalHoursStr) }
             val auditSummaryLines = wrapTextToWidth(auditSummaryText, boldTextPaint, 162f, 26)
@@ -1132,7 +1132,7 @@ object CombinedFileGenerator {
 
                 val fuelRows = activeFuel.sortedByDescending { it.timestampMillis }.map { fuel ->
                     val dStr = fuelDateFmt.format(Date(fuel.timestampMillis))
-                    val volUnit = if (fuel.isMetric) "L" else "gal"
+                    val volUnit = if (fuel.isMetric) strings.fuelVolShortLitres else strings.fuelVolShortGallons
                     val volStr = String.format(Locale.US, "%.1f %s", fuel.quantity, volUnit)
                     val priceStr = String.format(Locale.US, "$%.3f", fuel.pricePerUnit)
                     val costStr = String.format(Locale.US, "$%.2f", fuel.totalCost)
@@ -1361,7 +1361,7 @@ object CombinedFileGenerator {
 
             for (entry in filteredEntries) {
                 val line = listOf(
-                    escapeCsv(entry.formattedDate(reportLocale)),
+                    escapeCsv(entry.formattedDate(reportLocale, strings.fuelUnknownDate)),
                     entry.odometer.toString(),
                     String.format(Locale.US, "%.2f", entry.quantity),
                     escapeCsv(unit),

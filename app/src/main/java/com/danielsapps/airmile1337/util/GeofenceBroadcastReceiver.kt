@@ -59,8 +59,8 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                 }
 
                 val layer = GeofenceManager.getGeofenceLayer(dist, isCanada)
-                val limitStr = if (isCanada) "160 km" else "172.6 statutory miles (150 air miles)"
                 val strings = AppLocalization.getStrings(settings.appLanguage, context)
+                val limitStr = if (isCanada) strings.geofenceLimitCanada else strings.geofenceLimitUs
 
                 for (geofence in triggeringGeofences) {
                     when (geofence.requestId) {

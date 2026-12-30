@@ -458,12 +458,12 @@ fun PaydayScreen(
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
                         val badgeText = when (driverSettings.payCalculationMode) {
-                            DriverSettingsEntity.PAY_MODE_DAILY -> "${paySummary.daysWorked} Days Worked"
-                            DriverSettingsEntity.PAY_MODE_PER_LOAD -> "${paySummary.totalLoads} Total Loads"
+                            DriverSettingsEntity.PAY_MODE_DAILY -> String.format(Locale.US, strings.paySummaryDaysWorkedFormat, paySummary.daysWorked)
+                            DriverSettingsEntity.PAY_MODE_PER_LOAD -> String.format(Locale.US, strings.paySummaryTotalLoadsFormat, paySummary.totalLoads)
                             else -> if (driverSettings.manualHosOverrideEnabled) {
-                                String.format(Locale.US, "%.1f Manual Hrs", paySummary.totalDutyHours)
+                                String.format(Locale.US, strings.paySummaryManualHoursFormat, paySummary.totalDutyHours)
                             } else {
-                                String.format(Locale.US, "%.1f Total Hrs", paySummary.totalDutyHours)
+                                String.format(Locale.US, strings.paySummaryTotalHoursFormat, paySummary.totalDutyHours)
                             }
                         }
                         Text(
@@ -480,9 +480,9 @@ fun PaydayScreen(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     val baseDetail = when (driverSettings.payCalculationMode) {
-                        DriverSettingsEntity.PAY_MODE_DAILY -> "${paySummary.daysWorked} days × $${String.format(Locale.US, "%.2f", paySummary.dailyRate)}: $${String.format(Locale.US, "%.2f", paySummary.dailyEarnings)}"
-                        DriverSettingsEntity.PAY_MODE_PER_LOAD -> "${paySummary.totalLoads} loads × $${String.format(Locale.US, "%.2f", paySummary.perLoadRate)}: $${String.format(Locale.US, "%.2f", paySummary.loadEarnings)}"
-                        else -> "Reg: $${String.format(Locale.US, "%.2f", paySummary.regularPay)} + OT: $${String.format(Locale.US, "%.2f", paySummary.overtimePay)}"
+                        DriverSettingsEntity.PAY_MODE_DAILY -> String.format(Locale.US, strings.payBreakdownDailyCalcFormat, paySummary.daysWorked, paySummary.dailyRate, paySummary.dailyEarnings)
+                        DriverSettingsEntity.PAY_MODE_PER_LOAD -> String.format(Locale.US, strings.payBreakdownLoadCalcFormat, paySummary.totalLoads, paySummary.perLoadRate, paySummary.loadEarnings)
+                        else -> String.format(Locale.US, strings.payBreakdownHourlyCalcFormat, paySummary.regularPay, paySummary.overtimePay)
                     }
                     Text(
                         text = baseDetail,
@@ -491,7 +491,7 @@ fun PaydayScreen(
                     )
                     if (paySummary.miscEarningsTotal > 0.0) {
                         Text(
-                            text = String.format(Locale.US, "Misc/Holiday: +$%.2f", paySummary.miscEarningsTotal),
+                            text = String.format(Locale.US, strings.payMiscHolidaySummaryFormat, paySummary.miscEarningsTotal),
                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                             color = EmeraldOnDuty
                         )
@@ -527,13 +527,13 @@ fun PaydayScreen(
                         }
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
-                                text = String.format(Locale.US, "-$%.2f Est. Taxes", paySummary.totalEstimatedTaxes),
+                                text = String.format(Locale.US, strings.payEstTaxesDeductionFormat, paySummary.totalEstimatedTaxes),
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.error
                             )
                             val taxPctTotal = paySummary.federalTaxRatePercent + paySummary.stateProvinceTaxRatePercent + paySummary.cityTaxRatePercent
                             Text(
-                                text = String.format(Locale.US, "Combined Rate: %.2f%%", taxPctTotal),
+                                text = String.format(Locale.US, strings.payCombinedTaxRateFormat, taxPctTotal),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1136,7 +1136,7 @@ private fun DailyPayWeekSection(
                     color = AmberSafety500
                 )
                 Text(
-                    text = String.format(Locale.US, "$%.2f / day", dailyRate),
+                    text = String.format(Locale.US, strings.payRatePerDayFormat, dailyRate),
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -1251,7 +1251,7 @@ private fun PerLoadPayWeekSection(
                     color = AmberSafety500
                 )
                 Text(
-                    text = String.format(Locale.US, "$%.2f / load", perLoadRate),
+                    text = String.format(Locale.US, strings.payRatePerLoadFormat, perLoadRate),
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -1282,7 +1282,7 @@ private fun PerLoadPayWeekSection(
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
                         )
                         Text(
-                            text = String.format(Locale.US, "$%.2f total", count * perLoadRate),
+                            text = String.format(Locale.US, strings.payDayLoadTotalFormat, count * perLoadRate),
                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1301,7 +1301,7 @@ private fun PerLoadPayWeekSection(
                                 .background(MaterialTheme.colorScheme.surfaceVariant)
                                 .testTag("load_decrement_$dayIndex")
                         ) {
-                            Icon(imageVector = Icons.Default.Remove, contentDescription = "Decrease", modifier = Modifier.size(16.dp))
+                            Icon(imageVector = Icons.Default.Remove, contentDescription = strings.decreaseDesc, modifier = Modifier.size(16.dp))
                         }
 
                         // Manual Edit text field for loads
@@ -1333,7 +1333,7 @@ private fun PerLoadPayWeekSection(
                                 .background(AmberSafety500)
                                 .testTag("load_increment_$dayIndex")
                         ) {
-                            Icon(imageVector = Icons.Default.Add, contentDescription = "Increase", tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
+                            Icon(imageVector = Icons.Default.Add, contentDescription = strings.increaseDesc, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
                         }
                     }
                 }
@@ -1383,12 +1383,12 @@ private fun HourlyPayWeekSection(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = if (manualHosOverrideEnabled) strings.manualHoursSectionTitle else "LOGGED SHIFTS THIS WEEK",
+                    text = if (manualHosOverrideEnabled) strings.manualHoursSectionTitle else strings.payLoggedShiftsThisWeekTitle,
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.sp),
                     color = AmberSafety500
                 )
                 Text(
-                    text = String.format(Locale.US, "$%.2f / hr", paySummary.hourlyRate),
+                    text = String.format(Locale.US, strings.payRatePerHourFormat, paySummary.hourlyRate),
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -1422,13 +1422,13 @@ private fun HourlyPayWeekSection(
                             )
                             if (detail != null && currentVal > 0.0) {
                                 Text(
-                                    text = String.format(Locale.US, "Reg: %.1f hrs • OT: %.1f hrs • $%.2f", detail.regularHours, detail.dailyOvertimeHours, detail.payAmount),
+                                    text = String.format(Locale.US, strings.payManualDayBreakdownFormat, detail.regularHours, detail.dailyOvertimeHours, detail.payAmount),
                                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                                     color = EmeraldOnDuty
                                 )
                             } else {
                                 Text(
-                                    text = "0.0 hrs",
+                                    text = "0.0 ${strings.manualHoursInputLabel}",
                                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -1482,7 +1482,7 @@ private fun HourlyPayWeekSection(
                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
                                 )
                                 Text(
-                                    text = String.format(Locale.US, "%.1f hrs (Reg: %.1f, OT: %.1f)", detail.shiftHours, detail.regularHours, detail.dailyOvertimeHours),
+                                    text = String.format(Locale.US, strings.payLoggedShiftBreakdownFormat, detail.shiftHours, detail.regularHours, detail.dailyOvertimeHours),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -1601,7 +1601,7 @@ private fun HolidayMiscPayCard(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Delete,
-                                    contentDescription = "Delete",
+                                    contentDescription = strings.delete,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(16.dp)
                                 )

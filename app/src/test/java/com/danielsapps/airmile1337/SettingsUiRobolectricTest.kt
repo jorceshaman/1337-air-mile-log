@@ -172,6 +172,12 @@ class SettingsUiRobolectricTest {
         }
 
         composeTestRule.waitForIdle()
+        val expectedVersionText = context.getString(
+            R.string.app_version_format,
+            BuildConfig.VERSION_NAME,
+            BuildConfig.VERSION_CODE
+        )
+        assertEquals("Version ${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})", expectedVersionText)
         composeTestRule.onNodeWithTag("settings_tab_4").assertDoesNotExist()
 
         for (tabIndex in 0..3) {
@@ -179,7 +185,9 @@ class SettingsUiRobolectricTest {
             composeTestRule.waitForIdle()
             composeTestRule.onNodeWithTag("app_info_card").performScrollTo().assertIsDisplayed()
             composeTestRule.onNodeWithTag("app_name_text").assertIsDisplayed()
-            composeTestRule.onNodeWithTag("app_version_text").assertIsDisplayed()
+            composeTestRule.onNodeWithTag("app_version_text")
+                .assertIsDisplayed()
+                .assertTextContains(expectedVersionText)
             composeTestRule.onNodeWithTag("app_license_notice_text").performScrollTo().assertIsDisplayed()
             composeTestRule.onNodeWithTag("source_code_github_button").performScrollTo().assertIsDisplayed()
             composeTestRule.onNodeWithTag("privacy_policy_button").assertDoesNotExist()
@@ -207,8 +215,16 @@ class SettingsUiRobolectricTest {
         }
 
         composeTestRule.waitForIdle()
+        val expectedVersionText = context.getString(
+            R.string.app_version_format,
+            BuildConfig.VERSION_NAME,
+            BuildConfig.VERSION_CODE
+        )
+        assertEquals("Version ${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})", expectedVersionText)
         composeTestRule.onNodeWithTag("app_name_text").assertIsDisplayed()
-        composeTestRule.onNodeWithTag("app_version_text").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("app_version_text")
+            .assertIsDisplayed()
+            .assertTextContains(expectedVersionText)
         composeTestRule.onNodeWithTag("app_license_notice_text")
             .assertIsDisplayed()
             .assertTextContains("Copyright © 2026 jorceshaman. Licensed under GNU GPLv3 (GPL-3.0).")

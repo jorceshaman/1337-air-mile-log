@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_version_format">সংস্করণ %1$s (বিল্ড %2$d)</string>
+</resources>

@@ -261,7 +261,7 @@ fun DvirScreen(
                             color = AmberSafety500
                         )
                         Text(
-                            text = driverSettings.getDvirStandardLabel(),
+                            text = driverSettings.getDvirStandardLabel(strings),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -503,7 +503,7 @@ fun DvirScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "${dvir.normalizedType} — $vehicleLabel",
+                                    text = "${dvir.localizedType(strings)} — $vehicleLabel",
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -530,7 +530,7 @@ fun DvirScreen(
                                     Text(
                                         text = when {
                                             dvir.isSatisfactory -> strings.complianceGood.uppercase()
-                                            dvir.isDefectResolved -> "REPAIRED / CERTIFIED"
+                                            dvir.isDefectResolved -> strings.dvirBadgeRepairedCertified
                                             else -> strings.defectsNoted.uppercase()
                                         },
                                         color = when {
@@ -741,7 +741,7 @@ fun DvirScreen(
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(text = "${dvir.normalizedType} — $vehicleLabel", fontWeight = FontWeight.Bold, color = AmberSafety500)
+                    Text(text = "${dvir.localizedType(strings)} — $vehicleLabel", fontWeight = FontWeight.Bold, color = AmberSafety500)
                     Text(text = dateFormatted, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     HorizontalDivider()
                     if (dvir.odometer > 0 && !isTrailer) {
@@ -756,10 +756,10 @@ fun DvirScreen(
                         color = if (dvir.isSatisfactory) EmeraldOnDuty else ViolationRed
                     )
                     if (dvir.failedItems.isNotBlank()) {
-                        Text(text = "Defects: ${dvir.failedItems}", color = ViolationRed, style = MaterialTheme.typography.bodySmall)
+                        Text(text = "${strings.dvirDefectsPrefix} ${dvir.failedItems}", color = ViolationRed, style = MaterialTheme.typography.bodySmall)
                     }
                     if (dvir.defectsSummary.isNotBlank()) {
-                        Text(text = "Notes: ${dvir.defectsSummary}", style = MaterialTheme.typography.bodySmall)
+                        Text(text = "${strings.dvirNotesPrefix} ${dvir.defectsSummary}", style = MaterialTheme.typography.bodySmall)
                     }
                     if (!dvir.isSatisfactory) {
                         if (dvir.isDefectResolved) {
@@ -767,7 +767,7 @@ fun DvirScreen(
                                 com.danielsapps.airmile1337.util.TimeFormatUtils.formatTime(dvir.repairedAtMillis, driverSettings.timeFormatPref, context, includeDate = "MMM d, yyyy • ")
                             } else ""
                             Text(
-                                text = "✓ Repair Sign-Off: ${if (dvir.repairStatus == DvirInspectionEntity.REPAIR_STATUS_NOT_NEEDED) "Need Not Be Corrected for Safe Operation" else "Defects Corrected"}\nCertified By: ${dvir.repairCertifiedBy}${if (repairedDate.isNotBlank()) " on $repairedDate" else ""}${if (dvir.repairNotes.isNotBlank()) "\nMechanic Notes: ${dvir.repairNotes}" else ""}",
+                                text = "✓ ${String.format(strings.dvirRepairSignOffFormat, if (dvir.repairStatus == DvirInspectionEntity.REPAIR_STATUS_NOT_NEEDED) strings.dvirRepairUnnecessary else strings.dvirDefectsCorrected)}\n${strings.dvirCertifiedByPrefix} ${dvir.repairCertifiedBy}${if (repairedDate.isNotBlank()) " " + String.format(strings.pdfDvirRepairOnDateFormat, repairedDate) else ""}${if (dvir.repairNotes.isNotBlank()) "\n" + String.format(strings.dvirMechanicNotesFormat, dvir.repairNotes) else ""}",
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = EmeraldOnDuty
                             )
@@ -837,9 +837,9 @@ fun DvirScreen(
                 ) {
                     Text(
                         text = if (driverSettings.isCanada()) {
-                            "Before operating a vehicle with noted defects, a mechanic or authorized carrier agent must certify that the defect has been repaired or does not affect safe operation (NSC Standard 13)."
+                            strings.dvirRepairCertNoticeCanada
                         } else {
-                            "Under 49 CFR § 396.11(a)(3), before requiring or permitting a driver to operate a vehicle with reported defects, the motor carrier or mechanic must certify that the defect has been repaired or that repair is unnecessary for safe operation."
+                            strings.dvirRepairCertNoticeUs
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -910,7 +910,7 @@ fun DvirScreen(
                         viewModel.certifyDvirRepair(
                             dvir = dvirToCertify,
                             repairStatus = repairStatusChoice,
-                            certifiedBy = repairCertifierInput.ifBlank { driverSettings.driverName.ifBlank { "Authorized Mechanic" } },
+                            certifiedBy = repairCertifierInput.ifBlank { driverSettings.driverName.ifBlank { strings.pdfDvirAuthorizedMechanicFallback } },
                             repairNotes = repairNotesInput
                         )
                         dvirPendingRepairCert = null
@@ -1052,12 +1052,12 @@ fun DvirInspectionPopupDialog(
                 ) {
                     Column {
                         Text(
-                            text = "$inspectionType INSPECTION",
+                            text = String.format(strings.dvirInspectionHeaderFormat, if (inspectionType == DvirInspectionEntity.TYPE_POST_TRIP) strings.pdfDvirTypePostTrip else strings.pdfDvirTypePreTrip),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = AmberSafety500
                         )
                         Text(
-                            text = if (driverSettings.isCanada()) "NSC Standard 13 Daily Vehicle Inspection" else "FMCSA § 396.11 Driver Vehicle Inspection Report",
+                            text = if (driverSettings.isCanada()) strings.dvirPopupSubtitleCanada else strings.dvirPopupSubtitleUs,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1633,15 +1633,15 @@ fun DvirInspectionPopupDialog(
                                             Spacer(modifier = Modifier.width(10.dp))
                                             Column {
                                                 Text(
-                                                    text = if (defectItems.isEmpty()) "ALL SAFETY ITEMS SATISFACTORY" else "${defectItems.size} DEFECT(S) RECORDED",
+                                                    text = if (defectItems.isEmpty()) strings.dvirAllItemsSatisfactoryHeader else String.format(strings.dvirDefectsRecordedCountFormat, defectItems.size),
                                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                                     color = if (defectItems.isEmpty()) EmeraldOnDuty else ViolationRed
                                                 )
                                                 Text(
                                                     text = if (defectItems.isEmpty()) {
-                                                        "Vehicle certified safe to operate under ${driverSettings.getDvirStandardLabel()}"
+                                                        String.format(strings.dvirCertifiedSafeUnderFormat, driverSettings.getDvirStandardLabel(strings))
                                                     } else {
-                                                        "Defects: ${defectItems.joinToString(", ")}"
+                                                        "${strings.dvirDefectsPrefix} ${defectItems.joinToString(", ")}"
                                                     },
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1652,11 +1652,11 @@ fun DvirInspectionPopupDialog(
 
                                     // Vehicle Info Overview
                                     val vehicleOverviewText = if (inspectBothTruckAndTrailer) {
-                                        "Truck #$truckNumber • Trailer #${trailerNumber.ifBlank { "N/A" }}"
+                                        "${String.format(strings.dvirUnitTruckFormat, truckNumber)} • ${String.format(strings.dvirUnitTrailerFormat, trailerNumber.ifBlank { strings.baseUnitNa })}"
                                     } else if (vehicleType == DvirInspectionEntity.VEHICLE_TRAILER) {
-                                        "Trailer #${trailerNumber.ifBlank { "N/A" }}"
+                                        String.format(strings.dvirUnitTrailerFormat, trailerNumber.ifBlank { strings.baseUnitNa })
                                     } else {
-                                        "Truck #$truckNumber"
+                                        String.format(strings.dvirUnitTruckFormat, truckNumber)
                                     }
 
                                     Row(
@@ -1676,7 +1676,7 @@ fun DvirInspectionPopupDialog(
                                             )
                                             Text(
                                                 text = if (inspectBothTruckAndTrailer || vehicleType == DvirInspectionEntity.VEHICLE_TRUCK) {
-                                                    "Odometer: ${odometerText.ifBlank { "0" }} ${driverSettings.getDistanceUnit()} • $inspectionType"
+                                                    "${strings.odometerLabel}: ${odometerText.ifBlank { "0" }} ${driverSettings.getDistanceUnit()} • ${if (inspectionType == DvirInspectionEntity.TYPE_POST_TRIP) strings.pdfDvirTypePostTrip else strings.pdfDvirTypePreTrip}"
                                                 } else {
                                                     inspectionType
                                                 },
@@ -1718,9 +1718,9 @@ fun DvirInspectionPopupDialog(
 
                                     Text(
                                         text = if (driverSettings.isCanada()) {
-                                            "Pursuant to Canadian NSC Standard 13, the driver must complete a daily vehicle inspection and sign certifying the vehicle is safe to operate or defects have been noted."
+                                            strings.dvirSignCertNoticeCanada
                                         } else {
-                                            "Pursuant to 49 CFR § 396.11, the driver must sign the report certifying that in their judgment the safety components are in good working order or defects have been noted."
+                                            strings.dvirSignCertNoticeUs
                                         },
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1749,24 +1749,24 @@ fun DvirInspectionPopupDialog(
 
                                             if (inspectBothTruckAndTrailer) {
                                                 if (finalTruck.isBlank()) {
-                                                    validationErrorMessage = "Truck number is required. Please enter your Truck #."
+                                                    validationErrorMessage = strings.dvirErrorTruckRequired
                                                     return@Button
                                                 }
                                                 if (finalTrailer.isBlank()) {
-                                                    validationErrorMessage = "Trailer number is required. Please enter your Trailer #."
+                                                    validationErrorMessage = strings.dvirErrorTrailerRequired
                                                     return@Button
                                                 }
                                             } else if (vehicleType == DvirInspectionEntity.VEHICLE_TRUCK && finalTruck.isBlank()) {
-                                                validationErrorMessage = "Truck number is required. Please enter your Truck #."
+                                                validationErrorMessage = strings.dvirErrorTruckRequired
                                                 return@Button
                                             } else if (vehicleType == DvirInspectionEntity.VEHICLE_TRAILER && finalTrailer.isBlank()) {
-                                                validationErrorMessage = "Trailer number is required. Please enter your Trailer #."
+                                                validationErrorMessage = strings.dvirErrorTrailerRequired
                                                 return@Button
                                             }
 
                                             val finalSignature = signatureName.trim().ifBlank {
                                                 driverSettings.driverName.trim().ifBlank {
-                                                    "Driver Signature On File"
+                                                    strings.dvirSignatureOnFileFallback
                                                 }
                                             }
 
@@ -1811,7 +1811,7 @@ fun DvirInspectionPopupDialog(
                                             )
                                             Spacer(modifier = Modifier.width(8.dp))
                                             Text(
-                                                text = if (defectItems.isEmpty()) "Certify & Submit DVIR (Satisfactory)" else "Submit DVIR with Defects",
+                                                text = if (defectItems.isEmpty()) strings.dvirCertifySubmitSatisfactoryButton else strings.dvirSubmitWithDefectsButton,
                                                 style = MaterialTheme.typography.titleSmall.copy(
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = 14.sp

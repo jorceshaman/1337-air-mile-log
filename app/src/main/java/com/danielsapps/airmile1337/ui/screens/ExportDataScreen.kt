@@ -190,7 +190,7 @@ fun ExportDataScreen(
                 result.onSuccess { count ->
                     backupStatusMessage = String.format(currentStrings.backupStatusCreatedSuccessFormat, count, "")
                 }.onFailure { ex ->
-                    backupErrorMessage = ex.message ?: "Failed to save backup file."
+                    backupErrorMessage = ex.message ?: currentStrings.backupErrorSaveFileFailed
                 }
             }
         }
@@ -246,7 +246,7 @@ fun ExportDataScreen(
                     pendingRestoreMerge = true
                     pendingRestoreSettings = true
                 }.onFailure { ex ->
-                    backupErrorMessage = ex.message ?: "Failed to inspect backup file."
+                    backupErrorMessage = ex.message ?: currentStrings.backupErrorInspectFileFailed
                 }
             }
         }
@@ -904,7 +904,7 @@ fun ExportDataScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = "Refresh",
+                        contentDescription = currentStrings.refreshActionDesc,
                         tint = AmberSafety500
                     )
                 }

@@ -1695,7 +1695,234 @@ object AppLocalization {
             "pdfTotalsFuelCostFormat" to strings.pdfTotalsFuelCostFormat,
             "pdfTotalsPayWeeksFormat" to strings.pdfTotalsPayWeeksFormat,
             "pdfTotalsGrossPayFormat" to strings.pdfTotalsGrossPayFormat,
-            "pdfTotalsDriverSignatureColon" to strings.pdfTotalsDriverSignatureColon
+            "pdfTotalsDriverSignatureColon" to strings.pdfTotalsDriverSignatureColon,
+
+            // Zero-Hardcoded-Strings Audit Additions
+            "exemptionRadiusCanadaLabel" to strings.exemptionRadiusCanadaLabel,
+            "exemptionRadiusUsLabel" to strings.exemptionRadiusUsLabel,
+            "restFirstShiftNoPrevSignOut" to strings.restFirstShiftNoPrevSignOut,
+            "geofenceStatusUpdated" to strings.geofenceStatusUpdated,
+            "geofenceStatusFixUnavailable" to strings.geofenceStatusFixUnavailable,
+            "geofenceLimitCanada" to strings.geofenceLimitCanada,
+            "geofenceLimitUs" to strings.geofenceLimitUs,
+            "fuelUnknownDate" to strings.fuelUnknownDate,
+            "fuelVolShortLitres" to strings.fuelVolShortLitres,
+            "fuelVolShortGallons" to strings.fuelVolShortGallons,
+            "notifChannelServiceName" to strings.notifChannelServiceName,
+            "notifChannelServiceDesc" to strings.notifChannelServiceDesc,
+            "notifGpsPrefixFormat" to strings.notifGpsPrefixFormat,
+            "notifTestAlertTitle" to strings.notifTestAlertTitle,
+            "notifTestAlertDesc" to strings.notifTestAlertDesc,
+            "notifTestAlertBigText" to strings.notifTestAlertBigText,
+            "notifChannelBackupName" to strings.notifChannelBackupName,
+            "notifChannelBackupDesc" to strings.notifChannelBackupDesc,
+            "notifActionShareSend" to strings.notifActionShareSend,
+            "backupErrorInvalidArchiveFormat" to strings.backupErrorInvalidArchiveFormat,
+            "backupErrorChecksumMismatch" to strings.backupErrorChecksumMismatch,
+            "backupErrorUnableOpenOutput" to strings.backupErrorUnableOpenOutput,
+            "backupErrorUnableOpenSelected" to strings.backupErrorUnableOpenSelected,
+            "backupErrorSaveFileFailed" to strings.backupErrorSaveFileFailed,
+            "backupErrorInspectFileFailed" to strings.backupErrorInspectFileFailed,
+            "backupImportBuildFormat" to strings.backupImportBuildFormat,
+            "refreshActionDesc" to strings.refreshActionDesc,
+            "pdfMetaShiftsSummaryFormat" to strings.pdfMetaShiftsSummaryFormat,
+            "pdfMetaDvirsSummaryFormat" to strings.pdfMetaDvirsSummaryFormat,
+            "pdfMetaPayWeeksSummaryFormat" to strings.pdfMetaPayWeeksSummaryFormat,
+            "pdfMetaFuelSummaryFormat" to strings.pdfMetaFuelSummaryFormat,
+            "profileFallbackDriverName" to strings.profileFallbackDriverName,
+            "pinErrorIncorrectForDriverFormat" to strings.pinErrorIncorrectForDriverFormat,
+            "mergeErrorIncorrectSourcePinFormat" to strings.mergeErrorIncorrectSourcePinFormat,
+            "mergeErrorIncorrectDestPinFormat" to strings.mergeErrorIncorrectDestPinFormat,
+            "mergeSuccessIntoDestFormat" to strings.mergeSuccessIntoDestFormat,
+            "mergeErrorSameProfile" to strings.mergeErrorSameProfile,
+            "mergeErrorSourcePinRequired" to strings.mergeErrorSourcePinRequired,
+            "mergeErrorDestPinRequired" to strings.mergeErrorDestPinRequired,
+            "mergeSuccessDefault" to strings.mergeSuccessDefault,
+            "mergeErrorFailedDefault" to strings.mergeErrorFailedDefault,
+            "pinDialogDefaultTitle" to strings.pinDialogDefaultTitle,
+            "pinBackspaceDesc" to strings.pinBackspaceDesc,
+            "pinProtectedDesc" to strings.pinProtectedDesc,
+            "loadCounterRatePerLoadFormat" to strings.loadCounterRatePerLoadFormat,
+            "loadCounterEstimatedPayFormat" to strings.loadCounterEstimatedPayFormat,
+            "dvirCompletePreTripNowButton" to strings.dvirCompletePreTripNowButton,
+            "dashboardMotorCarrierFallback" to strings.dashboardMotorCarrierFallback,
+            "dashboardProfileNotConfigured" to strings.dashboardProfileNotConfigured,
+            "nscCycle1ShortLabel" to strings.nscCycle1ShortLabel,
+            "removeTrailerFromShiftDescFormat" to strings.removeTrailerFromShiftDescFormat,
+            "selectSavedTrailerDesc" to strings.selectSavedTrailerDesc,
+            "radarLayerBadgeFormat" to strings.radarLayerBadgeFormat,
+            "radarGpsPositionTerminalFormat" to strings.radarGpsPositionTerminalFormat,
+            "dotReportPrecedingShiftLineFormat" to strings.dotReportPrecedingShiftLineFormat,
+            "dotShareSubjectCanadaFormat" to strings.dotShareSubjectCanadaFormat,
+            "dotShareSubjectUsFormat" to strings.dotShareSubjectUsFormat,
+            "dotShareChooserTitleCanada" to strings.dotShareChooserTitleCanada,
+            "dotShareChooserTitleUs" to strings.dotShareChooserTitleUs,
+            "dvirBadgeRepairedCertified" to strings.dvirBadgeRepairedCertified,
+            "dvirCertifiedByPrefix" to strings.dvirCertifiedByPrefix,
+            "dvirMechanicNotesFormat" to strings.dvirMechanicNotesFormat,
+            "dvirRepairCertNoticeCanada" to strings.dvirRepairCertNoticeCanada,
+            "dvirRepairCertNoticeUs" to strings.dvirRepairCertNoticeUs,
+            "dvirPopupSubtitleCanada" to strings.dvirPopupSubtitleCanada,
+            "dvirPopupSubtitleUs" to strings.dvirPopupSubtitleUs,
+            "dvirAllItemsSatisfactoryHeader" to strings.dvirAllItemsSatisfactoryHeader,
+            "dvirDefectsRecordedCountFormat" to strings.dvirDefectsRecordedCountFormat,
+            "dvirCertifiedSafeUnderFormat" to strings.dvirCertifiedSafeUnderFormat,
+            "dvirSignCertNoticeCanada" to strings.dvirSignCertNoticeCanada,
+            "dvirSignCertNoticeUs" to strings.dvirSignCertNoticeUs,
+            "dvirErrorTruckRequired" to strings.dvirErrorTruckRequired,
+            "dvirErrorTrailerRequired" to strings.dvirErrorTrailerRequired,
+            "dvirSignatureOnFileFallback" to strings.dvirSignatureOnFileFallback,
+            "dvirCertifySubmitSatisfactoryButton" to strings.dvirCertifySubmitSatisfactoryButton,
+            "dvirSubmitWithDefectsButton" to strings.dvirSubmitWithDefectsButton,
+            "dvirUnitTruckFormat" to strings.dvirUnitTruckFormat,
+            "dvirUnitTrailerFormat" to strings.dvirUnitTrailerFormat,
+            "logsHeaderTitleCanada" to strings.logsHeaderTitleCanada,
+            "logsHeaderTitleUs" to strings.logsHeaderTitleUs,
+            "logsFilterCurrentMonthFormat" to strings.logsFilterCurrentMonthFormat,
+            "logsFilterPreviousMonthFormat" to strings.logsFilterPreviousMonthFormat,
+            "logsFilterOlderCountFormat" to strings.logsFilterOlderCountFormat,
+            "logsFilterOlderLabel" to strings.logsFilterOlderLabel,
+            "logsStatOnDutyDays" to strings.logsStatOnDutyDays,
+            "logsStatDistance" to strings.logsStatDistance,
+            "logsEmptyAll" to strings.logsEmptyAll,
+            "logsEmptyForMonthFormat" to strings.logsEmptyForMonthFormat,
+            "logsOlderMonthsDropdownDesc" to strings.logsOlderMonthsDropdownDesc,
+            "paySummaryDaysWorkedFormat" to strings.paySummaryDaysWorkedFormat,
+            "paySummaryTotalLoadsFormat" to strings.paySummaryTotalLoadsFormat,
+            "paySummaryManualHoursFormat" to strings.paySummaryManualHoursFormat,
+            "paySummaryTotalHoursFormat" to strings.paySummaryTotalHoursFormat,
+            "payBreakdownDailyCalcFormat" to strings.payBreakdownDailyCalcFormat,
+            "payBreakdownLoadCalcFormat" to strings.payBreakdownLoadCalcFormat,
+            "payBreakdownHourlyCalcFormat" to strings.payBreakdownHourlyCalcFormat,
+            "payMiscHolidaySummaryFormat" to strings.payMiscHolidaySummaryFormat,
+            "payEstTaxesDeductionFormat" to strings.payEstTaxesDeductionFormat,
+            "payCombinedTaxRateFormat" to strings.payCombinedTaxRateFormat,
+            "payRatePerDayFormat" to strings.payRatePerDayFormat,
+            "payRatePerLoadFormat" to strings.payRatePerLoadFormat,
+            "payDayLoadTotalFormat" to strings.payDayLoadTotalFormat,
+            "payLoggedShiftsThisWeekTitle" to strings.payLoggedShiftsThisWeekTitle,
+            "payRatePerHourFormat" to strings.payRatePerHourFormat,
+            "payManualDayBreakdownFormat" to strings.payManualDayBreakdownFormat,
+            "payLoggedShiftBreakdownFormat" to strings.payLoggedShiftBreakdownFormat,
+            "decreaseDesc" to strings.decreaseDesc,
+            "increaseDesc" to strings.increaseDesc,
+            "wizardErrorDriverNameRequiredCanada" to strings.wizardErrorDriverNameRequiredCanada,
+            "wizardErrorDriverNameRequiredUs" to strings.wizardErrorDriverNameRequiredUs,
+            "wizardErrorTerminalAddressRequired" to strings.wizardErrorTerminalAddressRequired,
+            "placeholderDriverExample" to strings.placeholderDriverExample,
+            "placeholderTerminalAddressCanada" to strings.placeholderTerminalAddressCanada,
+            "placeholderTerminalAddressUs" to strings.placeholderTerminalAddressUs,
+            "wizardGpsFixFormat" to strings.wizardGpsFixFormat,
+            "wizardGpsUnavailableMessage" to strings.wizardGpsUnavailableMessage,
+            "placeholderTruckUnitExample" to strings.placeholderTruckUnitExample,
+            "placeholderTrailerUnit" to strings.placeholderTrailerUnit,
+            "carrierNumberShortPrefixCanadaFormat" to strings.carrierNumberShortPrefixCanadaFormat,
+            "carrierNumberShortPrefixUsFormat" to strings.carrierNumberShortPrefixUsFormat,
+            "placeholderCarrierName" to strings.placeholderCarrierName,
+            "placeholderCarrierNumber" to strings.placeholderCarrierNumber,
+            "placeholderCityState" to strings.placeholderCityState,
+            "shiftInProgressOnDuty" to strings.shiftInProgressOnDuty,
+            "shiftEditInvalidDateTimeError" to strings.shiftEditInvalidDateTimeError,
+            "addMissingShiftSubtitleCanada" to strings.addMissingShiftSubtitleCanada,
+            "addMissingShiftSubtitleUs" to strings.addMissingShiftSubtitleUs,
+            "offDutyDayHiddenInputsNotice" to strings.offDutyDayHiddenInputsNotice,
+            "selectStartDateDesc" to strings.selectStartDateDesc,
+            "selectEndDateDesc" to strings.selectEndDateDesc,
+            "selectStartTimeDesc" to strings.selectStartTimeDesc,
+            "selectEndTimeDesc" to strings.selectEndTimeDesc,
+            "clearTrailerDesc" to strings.clearTrailerDesc,
+            "clearAdditionalTrailersDesc" to strings.clearAdditionalTrailersDesc,
+            "settingsRoadsideDescCanada" to strings.settingsRoadsideDescCanada,
+            "settingsRoadsideDescUs" to strings.settingsRoadsideDescUs,
+            "settingsTerminalCoordsStored" to strings.settingsTerminalCoordsStored,
+            "settingsTerminalCoordsChangedPrompt" to strings.settingsTerminalCoordsChangedPrompt,
+            "settingsTzSetFormat" to strings.settingsTzSetFormat,
+            "settingsTzReturnedAuto" to strings.settingsTzReturnedAuto,
+            "editCarrierDesc" to strings.editCarrierDesc,
+            "deleteCarrierDesc" to strings.deleteCarrierDesc,
+            "deleteTrailerDesc" to strings.deleteTrailerDesc,
+            "removeActionDesc" to strings.removeActionDesc,
+            "deleteProfileDesc" to strings.deleteProfileDesc,
+            "changeLanguageDesc" to strings.changeLanguageDesc,
+            "editColorCategoryDescFormat" to strings.editColorCategoryDescFormat,
+            "settingsDefaultTrailerFormat" to strings.settingsDefaultTrailerFormat,
+            "settingsSavedTrailersCountFormat" to strings.settingsSavedTrailersCountFormat,
+            "notifStatusTrackingShift" to strings.notifStatusTrackingShift,
+            "notifStatusStandby" to strings.notifStatusStandby,
+            "notifTestAlertSentToast" to strings.notifTestAlertSentToast,
+            "notifTestAlertFailedFormat" to strings.notifTestAlertFailedFormat,
+            "settingsBatteryOptimizedTitle" to strings.settingsBatteryOptimizedTitle,
+            "settingsBatteryOptimizedDesc" to strings.settingsBatteryOptimizedDesc,
+            "settingsBatteryUnrestrictButton" to strings.settingsBatteryUnrestrictButton,
+            "settingsTapToChangeLanguage" to strings.settingsTapToChangeLanguage,
+            "settingsJurisdictionDropdownCanada" to strings.settingsJurisdictionDropdownCanada,
+            "settingsJurisdictionDropdownUs" to strings.settingsJurisdictionDropdownUs,
+            "settingsCycle70h8dChip" to strings.settingsCycle70h8dChip,
+            "settingsCycle60h7dChip" to strings.settingsCycle60h7dChip,
+            "solarBadgeCustomSolar" to strings.solarBadgeCustomSolar,
+            "solarDaylightActiveBanner" to strings.solarDaylightActiveBanner,
+            "solarNightActiveBanner" to strings.solarNightActiveBanner,
+            "solarSunriseFormat" to strings.solarSunriseFormat,
+            "solarSunsetFormat" to strings.solarSunsetFormat,
+            "solarPresetHeaderLabel" to strings.solarPresetHeaderLabel,
+            "solarCustomCoordsFormat" to strings.solarCustomCoordsFormat,
+            "solarHomeTerminalCoordsFormat" to strings.solarHomeTerminalCoordsFormat,
+            "solarStoredTerminalSuffix" to strings.solarStoredTerminalSuffix,
+            "solarUseHomeTerminalCoordsFormat" to strings.solarUseHomeTerminalCoordsFormat,
+            "solarUsingStoredHomeTerminalNotice" to strings.solarUsingStoredHomeTerminalNotice,
+            "solarCoordsDisclaimer" to strings.solarCoordsDisclaimer,
+            "presetDetroitDefault" to strings.presetDetroitDefault,
+            "countryCanadaName" to strings.countryCanadaName,
+            "countryUsaName" to strings.countryUsaName,
+            "customDaylightPaletteName" to strings.customDaylightPaletteName,
+            "customNightPaletteName" to strings.customNightPaletteName,
+            "customizeIndividualElementsFormat" to strings.customizeIndividualElementsFormat,
+            "presetLightDefaultDesc" to strings.presetLightDefaultDesc,
+            "presetHighContrastDayDesc" to strings.presetHighContrastDayDesc,
+            "presetHighwayCobaltDay" to strings.presetHighwayCobaltDay,
+            "presetHighwayCobaltDayDesc" to strings.presetHighwayCobaltDayDesc,
+            "presetInspectionEmeraldDay" to strings.presetInspectionEmeraldDay,
+            "presetInspectionEmeraldDayDesc" to strings.presetInspectionEmeraldDayDesc,
+            "presetFleetSlateDay" to strings.presetFleetSlateDay,
+            "presetFleetSlateDayDesc" to strings.presetFleetSlateDayDesc,
+            "presetSaradominDay" to strings.presetSaradominDay,
+            "presetSaradominDayDesc" to strings.presetSaradominDayDesc,
+            "presetZamorakDay" to strings.presetZamorakDay,
+            "presetZamorakDayDesc" to strings.presetZamorakDayDesc,
+            "presetGuthixDay" to strings.presetGuthixDay,
+            "presetGuthixDayDesc" to strings.presetGuthixDayDesc,
+            "presetZarosDay" to strings.presetZarosDay,
+            "presetZarosDayDesc" to strings.presetZarosDayDesc,
+            "presetBandosDay" to strings.presetBandosDay,
+            "presetBandosDayDesc" to strings.presetBandosDayDesc,
+            "presetArmadylDay" to strings.presetArmadylDay,
+            "presetArmadylDayDesc" to strings.presetArmadylDayDesc,
+            "presetDarkOledDefaultDesc" to strings.presetDarkOledDefaultDesc,
+            "presetHighContrastNightDesc" to strings.presetHighContrastNightDesc,
+            "presetHighwayCobaltNight" to strings.presetHighwayCobaltNight,
+            "presetHighwayCobaltNightDesc" to strings.presetHighwayCobaltNightDesc,
+            "presetInspectionEmeraldNight" to strings.presetInspectionEmeraldNight,
+            "presetInspectionEmeraldNightDesc" to strings.presetInspectionEmeraldNightDesc,
+            "presetSignalOrangeNight" to strings.presetSignalOrangeNight,
+            "presetSignalOrangeNightDesc" to strings.presetSignalOrangeNightDesc,
+            "presetFleetCharcoalNight" to strings.presetFleetCharcoalNight,
+            "presetFleetCharcoalNightDesc" to strings.presetFleetCharcoalNightDesc,
+            "presetSaradominNight" to strings.presetSaradominNight,
+            "presetSaradominNightDesc" to strings.presetSaradominNightDesc,
+            "presetZamorakNight" to strings.presetZamorakNight,
+            "presetZamorakNightDesc" to strings.presetZamorakNightDesc,
+            "presetGuthixNight" to strings.presetGuthixNight,
+            "presetGuthixNightDesc" to strings.presetGuthixNightDesc,
+            "presetZarosNight" to strings.presetZarosNight,
+            "presetZarosNightDesc" to strings.presetZarosNightDesc,
+            "presetBandosNight" to strings.presetBandosNight,
+            "presetBandosNightDesc" to strings.presetBandosNightDesc,
+            "presetArmadylNight" to strings.presetArmadylNight,
+            "presetArmadylNightDesc" to strings.presetArmadylNightDesc,
+            "regInfoBoxTitleCanada" to strings.regInfoBoxTitleCanada,
+            "regInfoBoxBodyCanada" to strings.regInfoBoxBodyCanada,
+            "regInfoBoxTitleUs" to strings.regInfoBoxTitleUs,
+            "regInfoBoxBodyUs" to strings.regInfoBoxBodyUs
         )
         strings.offlineFeatureItems.forEachIndexed { idx, (title, desc) ->
             map["offlineItem${idx}Title"] = title
@@ -2298,6 +2525,233 @@ interface AppStrings {
     val manualHoursInputLabel: String get() = "Hours"
     val manualHoursPlaceholder: String get() = "0.0"
     val manualHoursTotalPrefix: String get() = "Total Manual Hours:"
+
+    // Zero-Hardcoded-Strings Audit Additions
+    val exemptionRadiusCanadaLabel: String get() = "160 km Radius"
+    val exemptionRadiusUsLabel: String get() = "150 Air-Mile (172.6 mi)"
+    val restFirstShiftNoPrevSignOut: String get() = "First shift / No previous sign out"
+    val geofenceStatusUpdated: String get() = "Updated"
+    val geofenceStatusFixUnavailable: String get() = "Fix unavailable"
+    val geofenceLimitCanada: String get() = "160 km"
+    val geofenceLimitUs: String get() = "172.6 statutory miles (150 air miles)"
+    val fuelUnknownDate: String get() = "Unknown Date"
+    val fuelVolShortLitres: String get() = "L"
+    val fuelVolShortGallons: String get() = "gal"
+    val notifChannelServiceName: String get() = "Duty Background Service"
+    val notifChannelServiceDesc: String get() = "Internal service keeping active on-duty tracking alive in the background"
+    val notifGpsPrefixFormat: String get() = "GPS: %s"
+    val notifTestAlertTitle: String get() = "1337 Air Mile Log • Test Alert"
+    val notifTestAlertDesc: String get() = "Notifications active! The 14-hour duty timer will display here when on-duty."
+    val notifTestAlertBigText: String get() = "Notifications are active and configured properly! The 14-hour countdown ticker and truck duty timer will show here whenever you are signed in on duty."
+    val notifChannelBackupName: String get() = "Automatic Backups & Compliance Archives"
+    val notifChannelBackupDesc: String get() = "Notifications for completed scheduled backups and data exports"
+    val notifActionShareSend: String get() = "Share / Send"
+    val backupErrorInvalidArchiveFormat: String get() = "Invalid file format. Not a valid 1337 Air Mile backup archive."
+    val backupErrorChecksumMismatch: String get() = "Archive corrupted or altered (SHA-256 checksum mismatch)."
+    val backupErrorUnableOpenOutput: String get() = "Unable to open output destination for writing."
+    val backupErrorUnableOpenSelected: String get() = "Unable to open selected backup file."
+    val backupErrorSaveFileFailed: String get() = "Failed to save backup file."
+    val backupErrorInspectFileFailed: String get() = "Failed to inspect backup file."
+    val backupImportBuildFormat: String get() = "Build #%d (%s)"
+    val refreshActionDesc: String get() = "Refresh"
+    val pdfMetaShiftsSummaryFormat: String get() = "%d Shifts (%s)"
+    val pdfMetaDvirsSummaryFormat: String get() = "%d DVIRs"
+    val pdfMetaPayWeeksSummaryFormat: String get() = "%d Pay Wks"
+    val pdfMetaFuelSummaryFormat: String get() = "%d Fuel"
+    val profileFallbackDriverName: String get() = "Driver"
+    val pinErrorIncorrectForDriverFormat: String get() = "Incorrect 4-digit PIN for %s"
+    val mergeErrorIncorrectSourcePinFormat: String get() = "Incorrect PIN for source profile (%s)"
+    val mergeErrorIncorrectDestPinFormat: String get() = "Incorrect PIN for destination profile (%s)"
+    val mergeSuccessIntoDestFormat: String get() = "Successfully merged records into %s"
+    val mergeErrorSameProfile: String get() = "Source and Destination profiles must be different."
+    val mergeErrorSourcePinRequired: String get() = "Please enter the PIN for the source profile."
+    val mergeErrorDestPinRequired: String get() = "Please enter the PIN for the destination profile."
+    val mergeSuccessDefault: String get() = "Profiles successfully merged"
+    val mergeErrorFailedDefault: String get() = "Merge failed. Please check PIN(s)."
+    val pinDialogDefaultTitle: String get() = "Enter Driver PIN"
+    val pinBackspaceDesc: String get() = "Backspace"
+    val pinProtectedDesc: String get() = "PIN Protected"
+    val loadCounterRatePerLoadFormat: String get() = "$%.2f/load"
+    val loadCounterEstimatedPayFormat: String get() = "Est: $%.2f"
+    val dvirCompletePreTripNowButton: String get() = "Complete Pre-Trip DVIR Now"
+    val dashboardMotorCarrierFallback: String get() = "Motor Carrier"
+    val dashboardProfileNotConfigured: String get() = "Profile Not Configured"
+    val nscCycle1ShortLabel: String get() = "NSC Cycle 1"
+    val removeTrailerFromShiftDescFormat: String get() = "Remove trailer %s from shift"
+    val selectSavedTrailerDesc: String get() = "Select saved trailer"
+    val radarLayerBadgeFormat: String get() = "LAYER %d: %s"
+    val radarGpsPositionTerminalFormat: String get() = "GPS Position: %.5f°N, %.5f°W  •  Terminal: %.5f°N, %.5f°W"
+    val dotReportPrecedingShiftLineFormat: String get() = "%s | In: %s | Out: %s | Duty: %s | Base: %s"
+    val dotShareSubjectCanadaFormat: String get() = "NSC 160 km Short-Haul Time Record - %s"
+    val dotShareSubjectUsFormat: String get() = "FMCSA 150 Air-Mile Time Record - %s"
+    val dotShareChooserTitleCanada: String get() = "Share NSC Time Record"
+    val dotShareChooserTitleUs: String get() = "Share DOT Time Record"
+    val dvirBadgeRepairedCertified: String get() = "REPAIRED / CERTIFIED"
+    val dvirCertifiedByPrefix: String get() = "Certified By:"
+    val dvirMechanicNotesFormat: String get() = "Mechanic Notes: %s"
+    val dvirRepairCertNoticeCanada: String get() = "Before operating a vehicle with noted defects, a mechanic or authorized carrier agent must certify that the defect has been repaired or does not affect safe operation (NSC Standard 13)."
+    val dvirRepairCertNoticeUs: String get() = "Under 49 CFR § 396.11(a)(3), before requiring or permitting a driver to operate a vehicle with reported defects, the motor carrier or mechanic must certify that the defect has been repaired or that repair is unnecessary for safe operation."
+    val dvirPopupSubtitleCanada: String get() = "NSC Standard 13 Daily Vehicle Inspection"
+    val dvirPopupSubtitleUs: String get() = "FMCSA § 396.11 Driver Vehicle Inspection Report"
+    val dvirAllItemsSatisfactoryHeader: String get() = "ALL SAFETY ITEMS SATISFACTORY"
+    val dvirDefectsRecordedCountFormat: String get() = "%d DEFECT(S) RECORDED"
+    val dvirCertifiedSafeUnderFormat: String get() = "Vehicle certified safe to operate under %s"
+    val dvirSignCertNoticeCanada: String get() = "Pursuant to Canadian NSC Standard 13, the driver must complete a daily vehicle inspection and sign certifying the vehicle is safe to operate or defects have been noted."
+    val dvirSignCertNoticeUs: String get() = "Pursuant to 49 CFR § 396.11, the driver must sign the report certifying that in their judgment the safety components are in good working order or defects have been noted."
+    val dvirErrorTruckRequired: String get() = "Truck number is required. Please enter your Truck #."
+    val dvirErrorTrailerRequired: String get() = "Trailer number is required. Please enter your Trailer #."
+    val dvirSignatureOnFileFallback: String get() = "Driver Signature On File"
+    val dvirCertifySubmitSatisfactoryButton: String get() = "Certify & Submit DVIR (Satisfactory)"
+    val dvirSubmitWithDefectsButton: String get() = "Submit DVIR with Defects"
+    val dvirUnitTruckFormat: String get() = "Truck #%s"
+    val dvirUnitTrailerFormat: String get() = "Trailer #%s"
+    val logsHeaderTitleCanada: String get() = "160 KM SHORT-HAUL TIME RECORDS"
+    val logsHeaderTitleUs: String get() = "150 AIR MILE TIME RECORDS"
+    val logsFilterCurrentMonthFormat: String get() = "Current: %s (%d)"
+    val logsFilterPreviousMonthFormat: String get() = "Previous: %s (%d)"
+    val logsFilterOlderCountFormat: String get() = "Older (%d)"
+    val logsFilterOlderLabel: String get() = "Older"
+    val logsStatOnDutyDays: String get() = "ON-DUTY DAYS"
+    val logsStatDistance: String get() = "DISTANCE"
+    val logsEmptyAll: String get() = "No duty logs recorded yet"
+    val logsEmptyForMonthFormat: String get() = "No duty logs found for %s"
+    val logsOlderMonthsDropdownDesc: String get() = "Older months dropdown"
+    val paySummaryDaysWorkedFormat: String get() = "%d Days Worked"
+    val paySummaryTotalLoadsFormat: String get() = "%d Total Loads"
+    val paySummaryManualHoursFormat: String get() = "%.1f Manual Hrs"
+    val paySummaryTotalHoursFormat: String get() = "%.1f Total Hrs"
+    val payBreakdownDailyCalcFormat: String get() = "%d days × $%.2f: $%.2f"
+    val payBreakdownLoadCalcFormat: String get() = "%d loads × $%.2f: $%.2f"
+    val payBreakdownHourlyCalcFormat: String get() = "Reg: $%.2f + OT: $%.2f"
+    val payMiscHolidaySummaryFormat: String get() = "Misc/Holiday: +$%.2f"
+    val payEstTaxesDeductionFormat: String get() = "-$%.2f Est. Taxes"
+    val payCombinedTaxRateFormat: String get() = "Combined Rate: %.2f%%"
+    val payRatePerDayFormat: String get() = "$%.2f / day"
+    val payRatePerLoadFormat: String get() = "$%.2f / load"
+    val payDayLoadTotalFormat: String get() = "$%.2f total"
+    val payLoggedShiftsThisWeekTitle: String get() = "LOGGED SHIFTS THIS WEEK"
+    val payRatePerHourFormat: String get() = "$%.2f / hr"
+    val payManualDayBreakdownFormat: String get() = "Reg: %.1f hrs • OT: %.1f hrs • $%.2f"
+    val payLoggedShiftBreakdownFormat: String get() = "%.1f hrs (Reg: %.1f, OT: %.1f)"
+    val decreaseDesc: String get() = "Decrease"
+    val increaseDesc: String get() = "Increase"
+    val wizardErrorDriverNameRequiredCanada: String get() = "Please enter your Driver Legal Name to comply with SOR/2005-313."
+    val wizardErrorDriverNameRequiredUs: String get() = "Please enter your Driver Legal Name to comply with 49 CFR § 395.8(c)."
+    val wizardErrorTerminalAddressRequired: String get() = "Please enter your Home Terminal reporting address."
+    val placeholderDriverExample: String get() = "e.g. John Doe"
+    val placeholderTerminalAddressCanada: String get() = "e.g. 1000 Intermodal Dr, Brampton, ON"
+    val placeholderTerminalAddressUs: String get() = "e.g. 1200 Clark Ave, Detroit, MI"
+    val wizardGpsFixFormat: String get() = "GPS Fix: %.5f°N, %.5f°W (%s)"
+    val wizardGpsUnavailableMessage: String get() = "GPS unavailable — please enter your actual terminal address above."
+    val placeholderTruckUnitExample: String get() = "e.g. Unit 408"
+    val placeholderTrailerUnit: String get() = "Van 53"
+    val carrierNumberShortPrefixCanadaFormat: String get() = "NSC/CVOR: %s"
+    val carrierNumberShortPrefixUsFormat: String get() = "USDOT: %s"
+    val placeholderCarrierName: String get() = "e.g. Acme Transport LLC"
+    val placeholderCarrierNumber: String get() = "e.g. 1234567"
+    val placeholderCityState: String get() = "City, State"
+    val shiftInProgressOnDuty: String get() = "In Progress (On Duty)"
+    val shiftEditInvalidDateTimeError: String get() = "Invalid input: Please use valid date and time formats."
+    val addMissingShiftSubtitleCanada: String get() = "Backfill a completed short-haul shift timecard (SOR/2005-313 s. 77(3)):"
+    val addMissingShiftSubtitleUs: String get() = "Backfill a completed short-haul shift timecard (§ 395.1(e)(1)):"
+    val offDutyDayHiddenInputsNotice: String get() = "24-hour off-duty rest recorded. Equipment and odometer inputs are hidden."
+    val selectStartDateDesc: String get() = "Select Start Date"
+    val selectEndDateDesc: String get() = "Select End Date"
+    val selectStartTimeDesc: String get() = "Select Start Time"
+    val selectEndTimeDesc: String get() = "Select End Time"
+    val clearTrailerDesc: String get() = "Clear trailer"
+    val clearAdditionalTrailersDesc: String get() = "Clear additional trailers"
+    val settingsRoadsideDescCanada: String get() = "Official tamper-evident timecard view for law enforcement and NSC / CVOR inspectors, showing today's reporting/release times, home terminal, and preceding 14 days on-duty records (SOR/2005-313 s. 77(3))."
+    val settingsRoadsideDescUs: String get() = "Official tamper-evident timecard view for law enforcement and DOT officers, showing today's reporting/release times, primary terminal location, and preceding 7 days on-duty records (§ 395.1(e)(1))."
+    val settingsTerminalCoordsStored: String get() = "Coordinates stored for this terminal (Geofencing active)"
+    val settingsTerminalCoordsChangedPrompt: String get() = "Terminal address changed — tap lookup to grab updated coordinates"
+    val settingsTzSetFormat: String get() = "Home Terminal Time Zone set to %s."
+    val settingsTzReturnedAuto: String get() = "Home Terminal Time Zone returned to Automatic."
+    val editCarrierDesc: String get() = "Edit Carrier"
+    val deleteCarrierDesc: String get() = "Delete Carrier"
+    val deleteTrailerDesc: String get() = "Delete Trailer"
+    val removeActionDesc: String get() = "Remove"
+    val deleteProfileDesc: String get() = "Delete Profile"
+    val changeLanguageDesc: String get() = "Change Language"
+    val editColorCategoryDescFormat: String get() = "Edit %s"
+    val settingsDefaultTrailerFormat: String get() = "Default Trailer: %s"
+    val settingsSavedTrailersCountFormat: String get() = "Saved Fleet Trailers (%d registered)"
+    val notifStatusTrackingShift: String get() = "Active • Tracking On-Duty Shift"
+    val notifStatusStandby: String get() = "Standby • Activates when signed in on duty"
+    val notifTestAlertSentToast: String get() = "Test alert sent! Check notification drawer."
+    val notifTestAlertFailedFormat: String get() = "Unable to post test notification: %s"
+    val settingsBatteryOptimizedTitle: String get() = "Battery: Optimized (Samsung One UI)"
+    val settingsBatteryOptimizedDesc: String get() = "Set to 'Unrestricted' so the duty timer is never killed in the background."
+    val settingsBatteryUnrestrictButton: String get() = "Unrestrict"
+    val settingsTapToChangeLanguage: String get() = "Tap to change language"
+    val settingsJurisdictionDropdownCanada: String get() = "🇨🇦 Canada — 160 km Radius (SOR/2005-313)"
+    val settingsJurisdictionDropdownUs: String get() = "🇺🇸 USA — 150 Air-Mile (49 CFR § 395.1(e)(1))"
+    val settingsCycle70h8dChip: String get() = "70 Hours / 8 Days (7-day carrier)"
+    val settingsCycle60h7dChip: String get() = "60 Hours / 7 Days"
+    val solarBadgeCustomSolar: String get() = "Custom Solar"
+    val solarDaylightActiveBanner: String get() = "DAYLIGHT ACTIVE — Light Theme Applied"
+    val solarNightActiveBanner: String get() = "NIGHT ACTIVE — OLED Dark Theme Applied"
+    val solarSunriseFormat: String get() = "☀️ Sunrise: %s"
+    val solarSunsetFormat: String get() = "🌙 Sunset: %s"
+    val solarPresetHeaderLabel: String get() = "Solar Location Preset (East to West by Time Zone):"
+    val solarCustomCoordsFormat: String get() = "📍 Custom Coordinates (%.5f°N, %.5f°W)"
+    val solarHomeTerminalCoordsFormat: String get() = "📍 %s (%.5f°N, %.5f°W)"
+    val solarStoredTerminalSuffix: String get() = "Stored Terminal"
+    val solarUseHomeTerminalCoordsFormat: String get() = "Use Home Terminal Coordinates (%.5f°N, %.5f°W)"
+    val solarUsingStoredHomeTerminalNotice: String get() = "Using stored Home Terminal coordinates for Auto Theme"
+    val solarCoordsDisclaimer: String get() = "NOAA solar coordinates are used strictly for sunrise/sunset theme switching and never modify your Home Terminal coordinates."
+    val presetDetroitDefault: String get() = "Detroit (default)"
+    val countryCanadaName: String get() = "Canada"
+    val countryUsaName: String get() = "USA"
+    val customDaylightPaletteName: String get() = "Custom Daylight Palette"
+    val customNightPaletteName: String get() = "Custom Night Palette"
+    val customizeIndividualElementsFormat: String get() = "Customize Individual UI Elements (%s):"
+    val presetLightDefaultDesc: String get() = "Original factory crisp light theme with amber safety accents"
+    val presetHighContrastDayDesc: String get() = "Maximum outdoor visibility with pure white background and solid black text"
+    val presetHighwayCobaltDay: String get() = "Highway Cobalt Day"
+    val presetHighwayCobaltDayDesc: String get() = "Clean daylight theme with vibrant royal cobalt blue accents"
+    val presetInspectionEmeraldDay: String get() = "Inspection Emerald Day"
+    val presetInspectionEmeraldDayDesc: String get() = "Crisp daytime theme with prominent inspection green accents"
+    val presetFleetSlateDay: String get() = "Fleet Slate Day"
+    val presetFleetSlateDayDesc: String get() = "Neutral daylight theme with industrial steel slate tones"
+    val presetSaradominDay: String get() = "Saradomin (Divine Blue & Gold) Day"
+    val presetSaradominDayDesc: String get() = "Divine royal blue with radiant holy gold accents and celestial light styling"
+    val presetZamorakDay: String get() = "Zamorak (Chaos Crimson & Ash) Day"
+    val presetZamorakDayDesc: String get() = "Chaotic crimson red with volcanic ash tones and fiery daytime contrast"
+    val presetGuthixDay: String get() = "Guthix (Balance Emerald & Bronze) Day"
+    val presetGuthixDayDesc: String get() = "Equilibrium natural emerald green paired with terrestrial bronze accents"
+    val presetZarosDay: String get() = "Zaros (Ancient Shadow Purple) Day"
+    val presetZarosDayDesc: String get() = "Imperial shadow purple of the Ancient pantheon on crisp daylight parchment"
+    val presetBandosDay: String get() = "Bandos (War Ogre Olive & Iron) Day"
+    val presetBandosDayDesc: String get() = "Brutal war ogre olive-khaki accented with forged iron trim"
+    val presetArmadylDay: String get() = "Armadyl (Law Aviansie Sky Cyan) Day"
+    val presetArmadylDayDesc: String get() = "Celestial law and justice aviansie sky cyan with pristine white plumage highlights"
+    val presetDarkOledDefaultDesc: String get() = "Original factory OLED true black theme with amber safety accents"
+    val presetHighContrastNightDesc: String get() = "Zero glare pitch black with razor-sharp white borders and luminous accents"
+    val presetHighwayCobaltNight: String get() = "Highway Cobalt Night"
+    val presetHighwayCobaltNightDesc: String get() = "Deep slate night theme with vivid highway cobalt accents"
+    val presetInspectionEmeraldNight: String get() = "Inspection Emerald Night"
+    val presetInspectionEmeraldNightDesc: String get() = "Dark neutral theme with glowing emerald compliance indicators"
+    val presetSignalOrangeNight: String get() = "Signal Orange Night"
+    val presetSignalOrangeNightDesc: String get() = "Heavy-duty night theme with high-visibility caution orange accents"
+    val presetFleetCharcoalNight: String get() = "Fleet Charcoal Night"
+    val presetFleetCharcoalNightDesc: String get() = "Balanced charcoal dark theme with steel slate accents"
+    val presetSaradominNight: String get() = "Saradomin (Divine Blue & Gold) Night"
+    val presetSaradominNightDesc: String get() = "Divine royal blue with radiant holy gold borders on obsidian dark card surfaces"
+    val presetZamorakNight: String get() = "Zamorak (Chaos Crimson & Ash) Night"
+    val presetZamorakNightDesc: String get() = "Chaotic crimson glow with volcanic ash charcoal and deep shadow background"
+    val presetGuthixNight: String get() = "Guthix (Balance Emerald & Bronze) Night"
+    val presetGuthixNightDesc: String get() = "Luminous emerald balance and dark bronze trim on deep nocturnal nature darks"
+    val presetZarosNight: String get() = "Zaros (Ancient Shadow Purple) Night"
+    val presetZarosNightDesc: String get() = "Ancient shadow empire royal purple glowing against an absolute obsidian void"
+    val presetBandosNight: String get() = "Bandos (War Ogre Olive & Iron) Night"
+    val presetBandosNightDesc: String get() = "Forged iron night with high-visibility battle khaki-olive indicators"
+    val presetArmadylNight: String get() = "Armadyl (Law Aviansie Sky Cyan) Night"
+    val presetArmadylNightDesc: String get() = "Law and sky cyan aviansie luminescence over deep twilight aeronautical darks"
+    val regInfoBoxTitleCanada: String get() = "FULL CANADIAN 160 KM EXEMPTION REGULATIONS"
+    val regInfoBoxBodyCanada: String get() = "• 160 km Operating Radius: Driver operates exclusively within a 160-kilometer radius of the home terminal (SOR/2005-313 s. 77(3)).\n\n• 14-Hour On-Duty Constraint: Driver does not exceed 14 hours of total on-duty time in a work shift (s. 13(2)).\n\n• 16-Hour Elapsed Window: Driving is prohibited after 16 hours have elapsed from the start of the work shift (s. 13(3)).\n\n• 8 Consecutive Hours Off-Duty: Driver takes at least 8 consecutive hours of off-duty rest prior to each work shift.\n\n• ELD Mandate Exemption: Qualified short-haul drivers operating under the 160 km exemption are legally exempt from standard ELDs and RODS logbooks."
+    val regInfoBoxTitleUs: String get() = "FULL FMCSA 150 AIR-MILE EXEMPTION REGULATIONS"
+    val regInfoBoxBodyUs: String get() = "• 150 Air-Mile Radius: Driver operates exclusively within a 150 nautical air-mile radius (~172.6 statute miles) of the designated normal work reporting location (49 CFR § 395.1(e)(1)).\n\n• 14 Consecutive Hour Limit: Driver returns to the normal work reporting location and is released from duty within 14 consecutive hours.\n\n• 10 Consecutive Hours Off-Duty: At least 10 consecutive hours off duty must separate each 14-hour on-duty shift.\n\n• 30-Minute Rest Break Exemption: Qualified drivers operating under § 395.1(e)(1) are completely exempt from mandatory 30-minute breaks.\n\n• ELD Mandate Exemption: Qualified short-haul drivers are legally exempt from using Electronic Logging Devices (ELDs) and standard RODS logbook grids."
     val manualHoursDayWorkedBadge: String get() = "hrs"
 
     // DVIR Warnings Setting & Trailer Badge States
@@ -3327,7 +3781,7 @@ interface AppStrings {
     val fuelCsvHeaderRow: String get() = "Date,Odometer,Quantity,Unit,Price per Unit ($),Total Cost ($),Calculated Economy,Station Name,City/State,Truck Number,Notes"
 
     // Unified Export Tab, Dialog, Combined File Generator, Footer & Screen Localization
-    val appVersionFormat: String get() = "Version %s (Build %d)"
+    val appVersionFormat: String get() = "Version %1\$s (Build %2\$d)"
     val appLicenseNotice: String get() = "Copyright © 2026 jorceshaman. Licensed under GNU GPLv3 (GPL-3.0)."
     val sourceCodeReleasesGithubButton: String get() = "Source Code & Releases (GitHub)"
     val exportTabTitle: String get() = "Export & Backups"
@@ -3797,4 +4251,231 @@ object EnglishStrings : AppStrings {
     override val samsungPriorityDialogMessage = "Your notification settings are already at maximum priority:\n\n• \"Alert\" IS Samsung's Priority Option: Having \"Alert\" selected (radio button filled) gives this channel top priority. There is no separate \"Priority\" button.\n• Modern Samsung One UI does not minimize \"Alert\" channels.\n\nWhy you might see \"+ more\":\n• Lock Screen: Samsung defaults the lock screen to \"Icons only\", hiding ongoing cards behind \"+ more\". To see the full timer, set Lock screen notifications to \"Details\".\n• Status Bar: Go to Notifications ➔ Advanced settings ➔ Show notification icons ➔ \"All notifications\"."
     override val samsungPriorityDialogOpenSettings = "Open Categories"
     override val samsungLockScreenButton = "Lock Screen Notification Settings"
+
+    // Zero-Hardcoded-Strings Audit Additions
+    override val exemptionRadiusCanadaLabel = "160 km Radius"
+    override val exemptionRadiusUsLabel = "150 Air-Mile (172.6 mi)"
+    override val restFirstShiftNoPrevSignOut = "First shift / No previous sign out"
+    override val geofenceStatusUpdated = "Updated"
+    override val geofenceStatusFixUnavailable = "Fix unavailable"
+    override val geofenceLimitCanada = "160 km"
+    override val geofenceLimitUs = "172.6 statutory miles (150 air miles)"
+    override val fuelUnknownDate = "Unknown Date"
+    override val fuelVolShortLitres = "L"
+    override val fuelVolShortGallons = "gal"
+    override val notifChannelServiceName = "Duty Background Service"
+    override val notifChannelServiceDesc = "Internal service keeping active on-duty tracking alive in the background"
+    override val notifGpsPrefixFormat = "GPS: %s"
+    override val notifTestAlertTitle = "1337 Air Mile Log • Test Alert"
+    override val notifTestAlertDesc = "Notifications active! The 14-hour duty timer will display here when on-duty."
+    override val notifTestAlertBigText = "Notifications are active and configured properly! The 14-hour countdown ticker and truck duty timer will show here whenever you are signed in on duty."
+    override val notifChannelBackupName = "Automatic Backups & Compliance Archives"
+    override val notifChannelBackupDesc = "Notifications for completed scheduled backups and data exports"
+    override val notifActionShareSend = "Share / Send"
+    override val backupErrorInvalidArchiveFormat = "Invalid file format. Not a valid 1337 Air Mile backup archive."
+    override val backupErrorChecksumMismatch = "Archive corrupted or altered (SHA-256 checksum mismatch)."
+    override val backupErrorUnableOpenOutput = "Unable to open output destination for writing."
+    override val backupErrorUnableOpenSelected = "Unable to open selected backup file."
+    override val backupErrorSaveFileFailed = "Failed to save backup file."
+    override val backupErrorInspectFileFailed = "Failed to inspect backup file."
+    override val backupImportBuildFormat = "Build #%d (%s)"
+    override val refreshActionDesc = "Refresh"
+    override val pdfMetaShiftsSummaryFormat = "%d Shifts (%s)"
+    override val pdfMetaDvirsSummaryFormat = "%d DVIRs"
+    override val pdfMetaPayWeeksSummaryFormat = "%d Pay Wks"
+    override val pdfMetaFuelSummaryFormat = "%d Fuel"
+    override val profileFallbackDriverName = "Driver"
+    override val pinErrorIncorrectForDriverFormat = "Incorrect 4-digit PIN for %s"
+    override val mergeErrorIncorrectSourcePinFormat = "Incorrect PIN for source profile (%s)"
+    override val mergeErrorIncorrectDestPinFormat = "Incorrect PIN for destination profile (%s)"
+    override val mergeSuccessIntoDestFormat = "Successfully merged records into %s"
+    override val mergeErrorSameProfile = "Source and Destination profiles must be different."
+    override val mergeErrorSourcePinRequired = "Please enter the PIN for the source profile."
+    override val mergeErrorDestPinRequired = "Please enter the PIN for the destination profile."
+    override val mergeSuccessDefault = "Profiles successfully merged"
+    override val mergeErrorFailedDefault = "Merge failed. Please check PIN(s)."
+    override val pinDialogDefaultTitle = "Enter Driver PIN"
+    override val pinBackspaceDesc = "Backspace"
+    override val pinProtectedDesc = "PIN Protected"
+    override val loadCounterRatePerLoadFormat = "$%.2f/load"
+    override val loadCounterEstimatedPayFormat = "Est: $%.2f"
+    override val dvirCompletePreTripNowButton = "Complete Pre-Trip DVIR Now"
+    override val dashboardMotorCarrierFallback = "Motor Carrier"
+    override val dashboardProfileNotConfigured = "Profile Not Configured"
+    override val nscCycle1ShortLabel = "NSC Cycle 1"
+    override val removeTrailerFromShiftDescFormat = "Remove trailer %s from shift"
+    override val selectSavedTrailerDesc = "Select saved trailer"
+    override val radarLayerBadgeFormat = "LAYER %d: %s"
+    override val radarGpsPositionTerminalFormat = "GPS Position: %.5f°N, %.5f°W  •  Terminal: %.5f°N, %.5f°W"
+    override val dotReportPrecedingShiftLineFormat = "%s | In: %s | Out: %s | Duty: %s | Base: %s"
+    override val dotShareSubjectCanadaFormat = "NSC 160 km Short-Haul Time Record - %s"
+    override val dotShareSubjectUsFormat = "FMCSA 150 Air-Mile Time Record - %s"
+    override val dotShareChooserTitleCanada = "Share NSC Time Record"
+    override val dotShareChooserTitleUs = "Share DOT Time Record"
+    override val dvirBadgeRepairedCertified = "REPAIRED / CERTIFIED"
+    override val dvirCertifiedByPrefix = "Certified By:"
+    override val dvirMechanicNotesFormat = "Mechanic Notes: %s"
+    override val dvirRepairCertNoticeCanada = "Before operating a vehicle with noted defects, a mechanic or authorized carrier agent must certify that the defect has been repaired or does not affect safe operation (NSC Standard 13)."
+    override val dvirRepairCertNoticeUs = "Under 49 CFR § 396.11(a)(3), before requiring or permitting a driver to operate a vehicle with reported defects, the motor carrier or mechanic must certify that the defect has been repaired or that repair is unnecessary for safe operation."
+    override val dvirPopupSubtitleCanada = "NSC Standard 13 Daily Vehicle Inspection"
+    override val dvirPopupSubtitleUs = "FMCSA § 396.11 Driver Vehicle Inspection Report"
+    override val dvirAllItemsSatisfactoryHeader = "ALL SAFETY ITEMS SATISFACTORY"
+    override val dvirDefectsRecordedCountFormat = "%d DEFECT(S) RECORDED"
+    override val dvirCertifiedSafeUnderFormat = "Vehicle certified safe to operate under %s"
+    override val dvirSignCertNoticeCanada = "Pursuant to Canadian NSC Standard 13, the driver must complete a daily vehicle inspection and sign certifying the vehicle is safe to operate or defects have been noted."
+    override val dvirSignCertNoticeUs = "Pursuant to 49 CFR § 396.11, the driver must sign the report certifying that in their judgment the safety components are in good working order or defects have been noted."
+    override val dvirErrorTruckRequired = "Truck number is required. Please enter your Truck #."
+    override val dvirErrorTrailerRequired = "Trailer number is required. Please enter your Trailer #."
+    override val dvirSignatureOnFileFallback = "Driver Signature On File"
+    override val dvirCertifySubmitSatisfactoryButton = "Certify & Submit DVIR (Satisfactory)"
+    override val dvirSubmitWithDefectsButton = "Submit DVIR with Defects"
+    override val dvirUnitTruckFormat = "Truck #%s"
+    override val dvirUnitTrailerFormat = "Trailer #%s"
+    override val logsHeaderTitleCanada = "160 KM SHORT-HAUL TIME RECORDS"
+    override val logsHeaderTitleUs = "150 AIR MILE TIME RECORDS"
+    override val logsFilterCurrentMonthFormat = "Current: %s (%d)"
+    override val logsFilterPreviousMonthFormat = "Previous: %s (%d)"
+    override val logsFilterOlderCountFormat = "Older (%d)"
+    override val logsFilterOlderLabel = "Older"
+    override val logsStatOnDutyDays = "ON-DUTY DAYS"
+    override val logsStatDistance = "DISTANCE"
+    override val logsEmptyAll = "No duty logs recorded yet"
+    override val logsEmptyForMonthFormat = "No duty logs found for %s"
+    override val logsOlderMonthsDropdownDesc = "Older months dropdown"
+    override val paySummaryDaysWorkedFormat = "%d Days Worked"
+    override val paySummaryTotalLoadsFormat = "%d Total Loads"
+    override val paySummaryManualHoursFormat = "%.1f Manual Hrs"
+    override val paySummaryTotalHoursFormat = "%.1f Total Hrs"
+    override val payBreakdownDailyCalcFormat = "%d days × $%.2f: $%.2f"
+    override val payBreakdownLoadCalcFormat = "%d loads × $%.2f: $%.2f"
+    override val payBreakdownHourlyCalcFormat = "Reg: $%.2f + OT: $%.2f"
+    override val payMiscHolidaySummaryFormat = "Misc/Holiday: +$%.2f"
+    override val payEstTaxesDeductionFormat = "-$%.2f Est. Taxes"
+    override val payCombinedTaxRateFormat = "Combined Rate: %.2f%%"
+    override val payRatePerDayFormat = "$%.2f / day"
+    override val payRatePerLoadFormat = "$%.2f / load"
+    override val payDayLoadTotalFormat = "$%.2f total"
+    override val payLoggedShiftsThisWeekTitle = "LOGGED SHIFTS THIS WEEK"
+    override val payRatePerHourFormat = "$%.2f / hr"
+    override val payManualDayBreakdownFormat = "Reg: %.1f hrs • OT: %.1f hrs • $%.2f"
+    override val payLoggedShiftBreakdownFormat = "%.1f hrs (Reg: %.1f, OT: %.1f)"
+    override val decreaseDesc = "Decrease"
+    override val increaseDesc = "Increase"
+    override val wizardErrorDriverNameRequiredCanada = "Please enter your Driver Legal Name to comply with SOR/2005-313."
+    override val wizardErrorDriverNameRequiredUs = "Please enter your Driver Legal Name to comply with 49 CFR § 395.8(c)."
+    override val wizardErrorTerminalAddressRequired = "Please enter your Home Terminal reporting address."
+    override val placeholderDriverExample = "e.g. John Doe"
+    override val placeholderTerminalAddressCanada = "e.g. 1000 Intermodal Dr, Brampton, ON"
+    override val placeholderTerminalAddressUs = "e.g. 1200 Clark Ave, Detroit, MI"
+    override val wizardGpsFixFormat = "GPS Fix: %.5f°N, %.5f°W (%s)"
+    override val wizardGpsUnavailableMessage = "GPS unavailable — please enter your actual terminal address above."
+    override val placeholderTruckUnitExample = "e.g. Unit 408"
+    override val placeholderTrailerUnit = "Van 53"
+    override val carrierNumberShortPrefixCanadaFormat = "NSC/CVOR: %s"
+    override val carrierNumberShortPrefixUsFormat = "USDOT: %s"
+    override val placeholderCarrierName = "e.g. Acme Transport LLC"
+    override val placeholderCarrierNumber = "e.g. 1234567"
+    override val placeholderCityState = "City, State"
+    override val shiftInProgressOnDuty = "In Progress (On Duty)"
+    override val shiftEditInvalidDateTimeError = "Invalid input: Please use valid date and time formats."
+    override val addMissingShiftSubtitleCanada = "Backfill a completed short-haul shift timecard (SOR/2005-313 s. 77(3)):"
+    override val addMissingShiftSubtitleUs = "Backfill a completed short-haul shift timecard (§ 395.1(e)(1)):"
+    override val offDutyDayHiddenInputsNotice = "24-hour off-duty rest recorded. Equipment and odometer inputs are hidden."
+    override val selectStartDateDesc = "Select Start Date"
+    override val selectEndDateDesc = "Select End Date"
+    override val selectStartTimeDesc = "Select Start Time"
+    override val selectEndTimeDesc = "Select End Time"
+    override val clearTrailerDesc = "Clear trailer"
+    override val clearAdditionalTrailersDesc = "Clear additional trailers"
+    override val settingsRoadsideDescCanada = "Official tamper-evident timecard view for law enforcement and NSC / CVOR inspectors, showing today's reporting/release times, home terminal, and preceding 14 days on-duty records (SOR/2005-313 s. 77(3))."
+    override val settingsRoadsideDescUs = "Official tamper-evident timecard view for law enforcement and DOT officers, showing today's reporting/release times, primary terminal location, and preceding 7 days on-duty records (§ 395.1(e)(1))."
+    override val settingsTerminalCoordsStored = "Coordinates stored for this terminal (Geofencing active)"
+    override val settingsTerminalCoordsChangedPrompt = "Terminal address changed — tap lookup to grab updated coordinates"
+    override val settingsTzSetFormat = "Home Terminal Time Zone set to %s."
+    override val settingsTzReturnedAuto = "Home Terminal Time Zone returned to Automatic."
+    override val editCarrierDesc = "Edit Carrier"
+    override val deleteCarrierDesc = "Delete Carrier"
+    override val deleteTrailerDesc = "Delete Trailer"
+    override val removeActionDesc = "Remove"
+    override val deleteProfileDesc = "Delete Profile"
+    override val changeLanguageDesc = "Change Language"
+    override val editColorCategoryDescFormat = "Edit %s"
+    override val settingsDefaultTrailerFormat = "Default Trailer: %s"
+    override val settingsSavedTrailersCountFormat = "Saved Fleet Trailers (%d registered)"
+    override val notifStatusTrackingShift = "Active • Tracking On-Duty Shift"
+    override val notifStatusStandby = "Standby • Activates when signed in on duty"
+    override val notifTestAlertSentToast = "Test alert sent! Check notification drawer."
+    override val notifTestAlertFailedFormat = "Unable to post test notification: %s"
+    override val settingsBatteryOptimizedTitle = "Battery: Optimized (Samsung One UI)"
+    override val settingsBatteryOptimizedDesc = "Set to 'Unrestricted' so the duty timer is never killed in the background."
+    override val settingsBatteryUnrestrictButton = "Unrestrict"
+    override val settingsTapToChangeLanguage = "Tap to change language"
+    override val settingsJurisdictionDropdownCanada = "🇨🇦 Canada — 160 km Radius (SOR/2005-313)"
+    override val settingsJurisdictionDropdownUs = "🇺🇸 USA — 150 Air-Mile (49 CFR § 395.1(e)(1))"
+    override val settingsCycle70h8dChip = "70 Hours / 8 Days (7-day carrier)"
+    override val settingsCycle60h7dChip = "60 Hours / 7 Days"
+    override val solarBadgeCustomSolar = "Custom Solar"
+    override val solarDaylightActiveBanner = "DAYLIGHT ACTIVE — Light Theme Applied"
+    override val solarNightActiveBanner = "NIGHT ACTIVE — OLED Dark Theme Applied"
+    override val solarSunriseFormat = "☀️ Sunrise: %s"
+    override val solarSunsetFormat = "🌙 Sunset: %s"
+    override val solarPresetHeaderLabel = "Solar Location Preset (East to West by Time Zone):"
+    override val solarCustomCoordsFormat = "📍 Custom Coordinates (%.5f°N, %.5f°W)"
+    override val solarHomeTerminalCoordsFormat = "📍 %s (%.5f°N, %.5f°W)"
+    override val solarStoredTerminalSuffix = "Stored Terminal"
+    override val solarUseHomeTerminalCoordsFormat = "Use Home Terminal Coordinates (%.5f°N, %.5f°W)"
+    override val solarUsingStoredHomeTerminalNotice = "Using stored Home Terminal coordinates for Auto Theme"
+    override val solarCoordsDisclaimer = "NOAA solar coordinates are used strictly for sunrise/sunset theme switching and never modify your Home Terminal coordinates."
+    override val presetDetroitDefault = "Detroit (default)"
+    override val countryCanadaName = "Canada"
+    override val countryUsaName = "USA"
+    override val customDaylightPaletteName = "Custom Daylight Palette"
+    override val customNightPaletteName = "Custom Night Palette"
+    override val customizeIndividualElementsFormat = "Customize Individual UI Elements (%s):"
+    override val presetLightDefaultDesc = "Original factory crisp light theme with amber safety accents"
+    override val presetHighContrastDayDesc = "Maximum outdoor visibility with pure white background and solid black text"
+    override val presetHighwayCobaltDay = "Highway Cobalt Day"
+    override val presetHighwayCobaltDayDesc = "Clean daylight theme with vibrant royal cobalt blue accents"
+    override val presetInspectionEmeraldDay = "Inspection Emerald Day"
+    override val presetInspectionEmeraldDayDesc = "Crisp daytime theme with prominent inspection green accents"
+    override val presetFleetSlateDay = "Fleet Slate Day"
+    override val presetFleetSlateDayDesc = "Neutral daylight theme with industrial steel slate tones"
+    override val presetSaradominDay = "Saradomin (Divine Blue & Gold) Day"
+    override val presetSaradominDayDesc = "Divine royal blue with radiant holy gold accents and celestial light styling"
+    override val presetZamorakDay = "Zamorak (Chaos Crimson & Ash) Day"
+    override val presetZamorakDayDesc = "Chaotic crimson red with volcanic ash tones and fiery daytime contrast"
+    override val presetGuthixDay = "Guthix (Balance Emerald & Bronze) Day"
+    override val presetGuthixDayDesc = "Equilibrium natural emerald green paired with terrestrial bronze accents"
+    override val presetZarosDay = "Zaros (Ancient Shadow Purple) Day"
+    override val presetZarosDayDesc = "Imperial shadow purple of the Ancient pantheon on crisp daylight parchment"
+    override val presetBandosDay = "Bandos (War Ogre Olive & Iron) Day"
+    override val presetBandosDayDesc = "Brutal war ogre olive-khaki accented with forged iron trim"
+    override val presetArmadylDay = "Armadyl (Law Aviansie Sky Cyan) Day"
+    override val presetArmadylDayDesc = "Celestial law and justice aviansie sky cyan with pristine white plumage highlights"
+    override val presetDarkOledDefaultDesc = "Original factory OLED true black theme with amber safety accents"
+    override val presetHighContrastNightDesc = "Zero glare pitch black with razor-sharp white borders and luminous accents"
+    override val presetHighwayCobaltNight = "Highway Cobalt Night"
+    override val presetHighwayCobaltNightDesc = "Deep slate night theme with vivid highway cobalt accents"
+    override val presetInspectionEmeraldNight = "Inspection Emerald Night"
+    override val presetInspectionEmeraldNightDesc = "Dark neutral theme with glowing emerald compliance indicators"
+    override val presetSignalOrangeNight = "Signal Orange Night"
+    override val presetSignalOrangeNightDesc = "Heavy-duty night theme with high-visibility caution orange accents"
+    override val presetFleetCharcoalNight = "Fleet Charcoal Night"
+    override val presetFleetCharcoalNightDesc = "Balanced charcoal dark theme with steel slate accents"
+    override val presetSaradominNight = "Saradomin (Divine Blue & Gold) Night"
+    override val presetSaradominNightDesc = "Divine royal blue with radiant holy gold borders on obsidian dark card surfaces"
+    override val presetZamorakNight = "Zamorak (Chaos Crimson & Ash) Night"
+    override val presetZamorakNightDesc = "Chaotic crimson glow with volcanic ash charcoal and deep shadow background"
+    override val presetGuthixNight = "Guthix (Balance Emerald & Bronze) Night"
+    override val presetGuthixNightDesc = "Luminous emerald balance and dark bronze trim on deep nocturnal nature darks"
+    override val presetZarosNight = "Zaros (Ancient Shadow Purple) Night"
+    override val presetZarosNightDesc = "Ancient shadow empire royal purple glowing against an absolute obsidian void"
+    override val presetBandosNight = "Bandos (War Ogre Olive & Iron) Night"
+    override val presetBandosNightDesc = "Forged iron night with high-visibility battle khaki-olive indicators"
+    override val presetArmadylNight = "Armadyl (Law Aviansie Sky Cyan) Night"
+    override val presetArmadylNightDesc = "Law and sky cyan aviansie luminescence over deep twilight aeronautical darks"
+    override val regInfoBoxTitleCanada = "FULL CANADIAN 160 KM EXEMPTION REGULATIONS"
+    override val regInfoBoxBodyCanada = "• 160 km Operating Radius: Driver operates exclusively within a 160-kilometer radius of the home terminal (SOR/2005-313 s. 77(3)).\n\n• 14-Hour On-Duty Constraint: Driver does not exceed 14 hours of total on-duty time in a work shift (s. 13(2)).\n\n• 16-Hour Elapsed Window: Driving is prohibited after 16 hours have elapsed from the start of the work shift (s. 13(3)).\n\n• 8 Consecutive Hours Off-Duty: Driver takes at least 8 consecutive hours of off-duty rest prior to each work shift.\n\n• ELD Mandate Exemption: Qualified short-haul drivers operating under the 160 km exemption are legally exempt from standard ELDs and RODS logbooks."
+    override val regInfoBoxTitleUs = "FULL FMCSA 150 AIR-MILE EXEMPTION REGULATIONS"
+    override val regInfoBoxBodyUs = "• 150 Air-Mile Radius: Driver operates exclusively within a 150 nautical air-mile radius (~172.6 statute miles) of the designated normal work reporting location (49 CFR § 395.1(e)(1)).\n\n• 14 Consecutive Hour Limit: Driver returns to the normal work reporting location and is released from duty within 14 consecutive hours.\n\n• 10 Consecutive Hours Off-Duty: At least 10 consecutive hours off duty must separate each 14-hour on-duty shift.\n\n• 30-Minute Rest Break Exemption: Qualified drivers operating under § 395.1(e)(1) are completely exempt from mandatory 30-minute breaks.\n\n• ELD Mandate Exemption: Qualified short-haul drivers are legally exempt from using Electronic Logging Devices (ELDs) and standard RODS logbook grids."
 }

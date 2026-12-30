@@ -119,7 +119,7 @@ fun ShiftDetailsDialog(
     val context = LocalContext.current
     val pref = driverSettings?.timeFormatPref ?: com.danielsapps.airmile1337.data.model.DriverSettingsEntity.TIME_FORMAT_SYSTEM
     val startStr = com.danielsapps.airmile1337.util.TimeFormatUtils.formatTime(shift.signInTimeMillis, pref, context)
-    val endStr = if (shift.signOutTimeMillis != null) com.danielsapps.airmile1337.util.TimeFormatUtils.formatTime(shift.signOutTimeMillis, pref, context) else "In Progress (On Duty)"
+    val endStr = if (shift.signOutTimeMillis != null) com.danielsapps.airmile1337.util.TimeFormatUtils.formatTime(shift.signOutTimeMillis, pref, context) else strings.shiftInProgressOnDuty
     val isOffDutyShift = shift.isOffDutyShift()
     val displayMins = if (isOffDutyShift) {
         val outTime = shift.signOutTimeMillis ?: System.currentTimeMillis()
@@ -193,9 +193,9 @@ fun ShiftDetailsDialog(
                 ) {
                     Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (shift.carrierName.isNotBlank() || shift.usdotNumber.isNotBlank()) {
-                            val cLabel = driverSettings?.getCarrierNumberLabel() ?: "USDOT #"
+                            val cLabel = driverSettings?.getCarrierNumberLabel(strings) ?: strings.pdfCarrierNumberUsLabel
                             Text(
-                                text = String.format(strings.shiftDetailsCarrierHeaderFormat, shift.carrierName.ifBlank { "Unspecified" }, cLabel, shift.usdotNumber.ifBlank { "N/A" }),
+                                text = String.format(strings.shiftDetailsCarrierHeaderFormat, shift.carrierName.ifBlank { strings.pdfNotSpecified }, cLabel, shift.usdotNumber.ifBlank { strings.baseUnitNa }),
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -206,7 +206,7 @@ fun ShiftDetailsDialog(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            text = String.format(strings.shiftDetailsTruckFormat, shift.truckNumber.ifBlank { "N/A" }),
+                            text = String.format(strings.shiftDetailsTruckFormat, shift.truckNumber.ifBlank { strings.baseUnitNa }),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -269,7 +269,7 @@ fun ShiftDetailsDialog(
                 ) {
                     Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            text = String.format(strings.shiftDetailsAttachedDvirTitleFormat, driverSettings?.getDvirStandardLabel() ?: "§ 396.11"),
+                            text = String.format(strings.shiftDetailsAttachedDvirTitleFormat, driverSettings?.getDvirStandardLabel(strings) ?: strings.pdfDvirStandardUsLabel),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = AmberSafety500
                         )
@@ -288,7 +288,7 @@ fun ShiftDetailsDialog(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
-                                        text = "${dvir.inspectionType} ($dTime)",
+                                        text = "${dvir.localizedType(strings)} ($dTime)",
                                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
@@ -710,7 +710,7 @@ fun ShiftEditOrAddDialog(
                 }
             }
         } catch (_: Exception) {
-            errorMessage = "Invalid input: Please use valid date and time formats."
+            errorMessage = strings.shiftEditInvalidDateTimeError
         }
     }
 
@@ -783,9 +783,9 @@ fun ShiftEditOrAddDialog(
                         } else {
                             Text(
                                 text = if (driverSettings.isCanada()) {
-                                    "Backfill a completed short-haul shift timecard (SOR/2005-313 s. 77(3)):"
+                                    strings.addMissingShiftSubtitleCanada
                                 } else {
-                                    "Backfill a completed short-haul shift timecard (§ 395.1(e)(1)):"
+                                    strings.addMissingShiftSubtitleUs
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -803,7 +803,7 @@ fun ShiftEditOrAddDialog(
                             Icon(Icons.Default.Schedule, contentDescription = null, tint = EmeraldOnDuty, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "24-hour off-duty rest recorded. Equipment and odometer inputs are hidden.",
+                                text = strings.offDutyDayHiddenInputsNotice,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -830,7 +830,7 @@ fun ShiftEditOrAddDialog(
                         label = { Text(if (isOffDutyDay) strings.shiftDateField else strings.startDateField) },
                         trailingIcon = {
                             IconButton(onClick = { showStartDatePicker = true }) {
-                                Icon(Icons.Default.CalendarToday, contentDescription = "Select Start Date", tint = AmberSafety500)
+                                Icon(Icons.Default.CalendarToday, contentDescription = strings.selectStartDateDesc, tint = AmberSafety500)
                             }
                         },
                         modifier = Modifier
@@ -867,7 +867,7 @@ fun ShiftEditOrAddDialog(
                                 label = { Text(strings.startTimeField) },
                                 trailingIcon = {
                                     IconButton(onClick = { showStartTimePicker = true }) {
-                                        Icon(Icons.Default.AccessTime, contentDescription = "Select Start Time", tint = AmberSafety500)
+                                        Icon(Icons.Default.AccessTime, contentDescription = strings.selectStartTimeDesc, tint = AmberSafety500)
                                     }
                                 },
                                 modifier = Modifier
@@ -932,7 +932,7 @@ fun ShiftEditOrAddDialog(
                                 label = { Text(strings.endTimeField) },
                                 trailingIcon = {
                                     IconButton(onClick = { showEndTimePicker = true }) {
-                                        Icon(Icons.Default.AccessTime, contentDescription = "Select End Time", tint = AmberSafety500)
+                                        Icon(Icons.Default.AccessTime, contentDescription = strings.selectEndTimeDesc, tint = AmberSafety500)
                                     }
                                 },
                                 modifier = Modifier
@@ -988,7 +988,7 @@ fun ShiftEditOrAddDialog(
                             label = { Text(strings.endDateField) },
                             trailingIcon = {
                                 IconButton(onClick = { showEndDatePicker = true }) {
-                                    Icon(Icons.Default.CalendarToday, contentDescription = "Select End Date", tint = AmberSafety500)
+                                    Icon(Icons.Default.CalendarToday, contentDescription = strings.selectEndDateDesc, tint = AmberSafety500)
                                 }
                             },
                             modifier = Modifier
@@ -1030,7 +1030,7 @@ fun ShiftEditOrAddDialog(
                                                 onClick = { trailerNumber = "" },
                                                 modifier = Modifier.minimumInteractiveComponentSize().testTag("clear_primary_trailer_button")
                                             ) {
-                                                Icon(Icons.Default.Close, contentDescription = "Clear trailer", modifier = Modifier.size(16.dp))
+                                                Icon(Icons.Default.Close, contentDescription = strings.clearTrailerDesc, modifier = Modifier.size(16.dp))
                                             }
                                         } else if (savedTrailers.isNotEmpty()) {
                                             ExposedDropdownMenuDefaults.TrailingIcon(expanded = trailerDropdownExpanded)
@@ -1075,7 +1075,7 @@ fun ShiftEditOrAddDialog(
                                         onClick = { trailersUsed = "" },
                                         modifier = Modifier.minimumInteractiveComponentSize().testTag("clear_additional_trailers_button")
                                     ) {
-                                        Icon(Icons.Default.Close, contentDescription = "Clear additional trailers", modifier = Modifier.size(16.dp))
+                                        Icon(Icons.Default.Close, contentDescription = strings.clearAdditionalTrailersDesc, modifier = Modifier.size(16.dp))
                                     }
                                 }
                             },
@@ -1140,7 +1140,7 @@ fun ShiftEditOrAddDialog(
                         OutlinedTextField(
                             value = usdotNumber,
                             onValueChange = { usdotNumber = it },
-                            label = { Text(usdotNumber.ifBlank { driverSettings.getCarrierNumberLabel() }) },
+                            label = { Text(usdotNumber.ifBlank { driverSettings.getCarrierNumberLabel(strings) }) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .focusScrollToTop({ containerCoordinates }, scrollState, coroutineScope),

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_version_format">Versioon %1$s (Järk %2$d)</string>
+</resources>

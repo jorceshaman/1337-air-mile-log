@@ -184,7 +184,7 @@ fun ShiftLoadCounterCard(
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                     ) {
                         Text(
-                            text = String.format(Locale.US, "$%.2f/load", perLoadPayRate),
+                            text = String.format(Locale.US, strings.loadCounterRatePerLoadFormat, perLoadPayRate),
                             color = EmeraldOnDuty,
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
                         )
@@ -242,7 +242,7 @@ fun ShiftLoadCounterCard(
                     if (perLoadPayRate > 0.0) {
                         val est = currentShiftLoads * perLoadPayRate
                         Text(
-                            text = String.format(Locale.US, "Est: $%.2f", est),
+                            text = String.format(Locale.US, strings.loadCounterEstimatedPayFormat, est),
                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                             color = EmeraldOnDuty
                         )
@@ -770,7 +770,7 @@ fun DashboardScreen(
                             onClick = { showDismissDialog = true },
                             modifier = Modifier.minimumInteractiveComponentSize().testTag("banner_dismiss_icon_button")
                         ) {
-                            Icon(Icons.Default.Close, contentDescription = "Dismiss", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Close, contentDescription = strings.notificationDismissButton, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                         }
                     }
 
@@ -878,7 +878,7 @@ fun DashboardScreen(
                             modifier = Modifier.testTag("banner_log_dvir_button")
                         ) {
                             Text(
-                                text = "Complete Pre-Trip DVIR Now",
+                                text = strings.dvirCompletePreTripNowButton,
                                 color = Color.White,
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.labelMedium
@@ -959,14 +959,14 @@ fun DashboardScreen(
             ) {
                 Column {
                     Text(
-                        text = driverSettings.carrierName.ifBlank { "Motor Carrier" },
+                        text = driverSettings.carrierName.ifBlank { strings.dashboardMotorCarrierFallback },
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     val driverSubtitle = buildList {
                         if (driverSettings.usdotNumber.isNotBlank()) add(driverSettings.usdotNumber)
-                        if (driverSettings.driverName.isNotBlank()) add("Driver: ${driverSettings.driverName}")
-                    }.joinToString(" • ").ifBlank { "Profile Not Configured" }
+                        if (driverSettings.driverName.isNotBlank()) add(String.format(strings.backupImportDriverFormat, driverSettings.driverName))
+                    }.joinToString(" • ").ifBlank { strings.dashboardProfileNotConfigured }
                     Text(
                         text = driverSubtitle,
                         style = MaterialTheme.typography.bodySmall,
@@ -992,7 +992,7 @@ fun DashboardScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Default.Shield,
-                                contentDescription = "Roadside Inspection Mode",
+                                contentDescription = strings.roadsideInspectionTitle,
                                 tint = AmberSafety500,
                                 modifier = Modifier.size(14.dp)
                             )
@@ -1107,7 +1107,7 @@ fun DashboardScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            text = if (isOnDuty) "${strings.statusOnDuty} (Active)" else strings.statusOffDuty,
+                            text = if (isOnDuty) "${strings.statusOnDuty} (${strings.activeBadge})" else strings.statusOffDuty,
                             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold, fontSize = dynamicStatusTextSize),
                             color = if (isOnDuty) EmeraldOnDuty else MaterialTheme.colorScheme.onSurface
                         )
@@ -1282,7 +1282,7 @@ fun DashboardScreen(
                     ) {
                         Icon(
                             imageVector = if (is16HourExemptionEligible) Icons.Default.CheckCircle else Icons.Default.Cancel,
-                            contentDescription = if (is16HourExemptionEligible) "16-Hour Shift Available" else "16-Hour Shift Unavailable",
+                            contentDescription = if (is16HourExemptionEligible) strings.shift16hAvailableTitle else strings.shift16hUnavailableTitle,
                             tint = statusColor16h,
                             modifier = Modifier.size(20.dp)
                         )
@@ -1363,7 +1363,7 @@ fun DashboardScreen(
                                 onClick = { showDismissDialog = true },
                                 modifier = Modifier.minimumInteractiveComponentSize().testTag("dismiss_notification_chip_button")
                             ) {
-                                Icon(Icons.Default.Close, contentDescription = "Dismiss", tint = AmberSafety500, modifier = Modifier.size(14.dp))
+                                Icon(Icons.Default.Close, contentDescription = strings.notificationDismissButton, tint = AmberSafety500, modifier = Modifier.size(14.dp))
                             }
                         }
                     }
@@ -1449,7 +1449,7 @@ fun DashboardScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            text = String.format(strings.activeShiftDaysLogged, preceding7Days.rollingDaysCount) + " (${if (driverSettings.isCanada()) "NSC Cycle 1" else "§ 395.1(e)(1)(iv)"})",
+                            text = String.format(strings.activeShiftDaysLogged, preceding7Days.rollingDaysCount) + " (" + (if (driverSettings.isCanada()) strings.nscCycle1ShortLabel else "§ 395.1(e)(1)(iv)") + ")",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1498,7 +1498,7 @@ fun DashboardScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = String.format(Locale.US, strings.cycleLimitPrefixFormat, driverSettings.getCycleLabel()),
+                            text = String.format(Locale.US, strings.cycleLimitPrefixFormat, driverSettings.getCycleLabel(strings)),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f, fill = false)
@@ -1661,7 +1661,7 @@ fun DashboardScreen(
                                 ) {
                                     Icon(
                                         imageVector = badgeIcon,
-                                        contentDescription = if (hasTrailerDvir) "DVIR Completed" else "DVIR Missing",
+                                        contentDescription = if (hasTrailerDvir) strings.dvirTrailerPassedNotice else strings.dvirTrailerMissingAlert,
                                         tint = badgeColor,
                                         modifier = Modifier.size(14.dp)
                                     )
@@ -1680,7 +1680,7 @@ fun DashboardScreen(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Close,
-                                            contentDescription = "Remove trailer $t from shift",
+                                            contentDescription = String.format(strings.removeTrailerFromShiftDescFormat, t),
                                             tint = badgeColor,
                                             modifier = Modifier.size(16.dp)
                                         )
@@ -1727,7 +1727,7 @@ fun DashboardScreen(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.ArrowDropDown,
-                                        contentDescription = "Select saved trailer",
+                                        contentDescription = strings.selectSavedTrailerDesc,
                                         modifier = Modifier.size(18.dp)
                                     )
                                     Spacer(modifier = Modifier.width(2.dp))
@@ -1845,7 +1845,7 @@ fun DashboardScreen(
                                     .padding(horizontal = 8.dp, vertical = 3.dp)
                             ) {
                                 Text(
-                                    text = "LAYER ${geofenceStatus.layer.layerNumber}: ${geofenceStatus.layer.title.uppercase()}",
+                                    text = String.format(Locale.US, strings.radarLayerBadgeFormat, geofenceStatus.layer.layerNumber, geofenceStatus.layer.localizedTitle(strings).uppercase()),
                                     color = layerColor,
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
                                 )
@@ -1865,7 +1865,7 @@ fun DashboardScreen(
                                 )
                             )
                             Text(
-                                text = "${strings.radarDistanceLabel} ${(activeShift?.baseOfOperations?.ifBlank { driverSettings.defaultBaseOfOperations } ?: driverSettings.defaultBaseOfOperations).ifBlank { "Home Terminal" }}",
+                                text = "${strings.radarDistanceLabel} ${(activeShift?.baseOfOperations?.ifBlank { driverSettings.defaultBaseOfOperations } ?: driverSettings.defaultBaseOfOperations).ifBlank { strings.designatedHomeTerminal }}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1891,7 +1891,7 @@ fun DashboardScreen(
 
                         if (geofenceStatus.deviceLat != 0.0) {
                             Text(
-                                text = String.format(Locale.US, "GPS Position: %.5f°N, %.5f°W  •  Terminal: %.5f°N, %.5f°W",
+                                text = String.format(Locale.US, strings.radarGpsPositionTerminalFormat,
                                     geofenceStatus.deviceLat, Math.abs(geofenceStatus.deviceLng),
                                     driverSettings.terminalLatitude, Math.abs(driverSettings.terminalLongitude)),
                                 style = MaterialTheme.typography.labelSmall,
@@ -1927,7 +1927,7 @@ fun DashboardScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
-                                text = "Status: ${geofenceStatus.statusMessage}",
+                                text = String.format(strings.dashboardGeofenceStatusFormat, geofenceStatus.localizedStatus(strings)),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1968,7 +1968,7 @@ fun DashboardScreen(
                 is150AirMileConfirmed = activeShift!!.is150AirMileConfirmed,
                 distanceUnit = driverSettings.getDistanceUnit(),
                 regulationCitation = driverSettings.getRegulationCitation(),
-                exemptionLabel = driverSettings.getExemptionRadiusLabel(),
+                exemptionLabel = driverSettings.getExemptionRadiusLabel(strings),
                 appLanguage = driverSettings.appLanguage
             )
         } else {
@@ -2016,7 +2016,7 @@ fun DashboardScreen(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = restCheck.offDutyHoursFormatted,
+                        text = restCheck.formatOffDutyHours(strings),
                         style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold),
                         color = if (restCheck.compliant) EmeraldOnDuty else WarningOrange
                     )
@@ -2090,7 +2090,7 @@ fun DashboardScreen(
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
-                                text = String.format(Locale.US, strings.incompleteRestElapsedFormat, restCheck.offDutyHoursFormatted),
+                                text = String.format(Locale.US, strings.incompleteRestElapsedFormat, restCheck.formatOffDutyHours(strings)),
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                 color = WarningOrange
                             )

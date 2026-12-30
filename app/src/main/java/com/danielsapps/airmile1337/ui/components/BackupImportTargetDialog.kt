@@ -158,7 +158,7 @@ fun BackupImportTargetDialog(
                                     .padding(horizontal = 6.dp, vertical = 2.dp)
                             ) {
                                 Text(
-                                    text = if (preview.buildNumber > 0) "Build #${preview.buildNumber} (${preview.versionName})" else preview.appVersion,
+                                    text = if (preview.buildNumber > 0) String.format(strings.backupImportBuildFormat, preview.buildNumber, preview.versionName) else preview.appVersion,
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = if (preview.hasBuildDelta) AmberSafety500 else EmeraldOnDuty
@@ -317,7 +317,7 @@ fun BackupImportTargetDialog(
                 onClick = {
                     onConfirmImport(
                         createAsNewProfile,
-                        newProfileNameInput.trim().ifBlank { preview.driverName.ifBlank { "Restored Driver" } },
+                        newProfileNameInput.trim().ifBlank { preview.driverName.ifBlank { strings.backupImportDefaultNewName } },
                         mergeRecords,
                         restoreSettings
                     )

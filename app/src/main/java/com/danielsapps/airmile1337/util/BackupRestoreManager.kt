@@ -386,7 +386,8 @@ object BackupRestoreManager {
      * Inspects a backup file without modifying the database, verifying cryptographic checksum,
      * checking for build differences, and resolving cross-version changes.
      */
-    fun inspectBackup(inputStream: InputStream): Result<BackupPreview> {
+    fun inspectBackup(inputStream: InputStream, appLanguage: String = "en"): Result<BackupPreview> {
+        val strings = AppLocalization.getStrings(appLanguage)
         return try {
             val content = BufferedReader(InputStreamReader(inputStream, Charsets.UTF_8)).use { it.readText() }
             val envelope = JSONObject(content)
@@ -394,7 +395,7 @@ object BackupRestoreManager {
             // Validate Magic Header
             val magic = envelope.optString("magic", "")
             if (magic != MAGIC_HEADER) {
-                return Result.failure(IllegalArgumentException("Invalid file format. Not a valid 1337 Air Mile backup archive."))
+                return Result.failure(IllegalArgumentException(strings.backupErrorInvalidArchiveFormat))
             }
 
             val expectedChecksum = envelope.optString("checksum", "")
@@ -402,7 +403,7 @@ object BackupRestoreManager {
             val actualChecksum = computeSha256(payloadStr)
 
             if (expectedChecksum.isNotBlank() && expectedChecksum != actualChecksum) {
-                return Result.failure(SecurityException("Archive corrupted or altered (SHA-256 checksum mismatch)."))
+                return Result.failure(SecurityException(strings.backupErrorChecksumMismatch))
             }
 
             val envelopeBuildNumber = envelope.optInt("buildNumber", 0)
@@ -681,9 +682,10 @@ object BackupRestoreManager {
         fuelEntries: List<FuelEntryEntity> = emptyList(),
         payRecords: List<PayWeekRecordEntity> = emptyList()
     ): Result<Int> {
+        val strings = AppLocalization.getStrings(settings.appLanguage, context)
         return try {
             val outputStream = context.contentResolver.openOutputStream(uri)
-                ?: return Result.failure(IllegalStateException("Unable to open output destination for writing."))
+                ?: return Result.failure(IllegalStateException(strings.backupErrorUnableOpenOutput))
             outputStream.use { out ->
                 createBackup(
                     outputStream = out,
@@ -703,12 +705,13 @@ object BackupRestoreManager {
     /**
      * Helper to inspect backup directly from a ContentResolver URI
      */
-    fun inspectBackupFromUri(context: Context, uri: Uri): Result<BackupPreview> {
+    fun inspectBackupFromUri(context: Context, uri: Uri, appLanguage: String = "en"): Result<BackupPreview> {
+        val strings = AppLocalization.getStrings(appLanguage, context)
         return try {
             val inputStream = context.contentResolver.openInputStream(uri)
-                ?: return Result.failure(IllegalStateException("Unable to open selected backup file."))
+                ?: return Result.failure(IllegalStateException(strings.backupErrorUnableOpenSelected))
             inputStream.use { inp ->
-                inspectBackup(inp)
+                inspectBackup(inp, appLanguage)
             }
         } catch (e: Exception) {
             Result.failure(e)

@@ -197,7 +197,7 @@ fun LogsScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = if (driverSettings.isCanada()) "160 KM SHORT-HAUL TIME RECORDS" else "150 AIR MILE TIME RECORDS",
+                        text = if (driverSettings.isCanada()) strings.logsHeaderTitleCanada else strings.logsHeaderTitleUs,
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
                         color = AmberSafety500
                     )
@@ -239,7 +239,7 @@ fun LogsScreen(
                     // Quick Button: ALL
                     item(key = "filter_all") {
                         MonthFilterChip(
-                            label = "All ($totalOnDutyDaysCount)",
+                            label = String.format(strings.exportedFilesTabAllCountFormat, totalOnDutyDaysCount),
                             selected = effectiveFilter is LogMonthFilter.All,
                             onClick = { filter = LogMonthFilter.All },
                             modifier = Modifier.testTag("logs_filter_chip_all")
@@ -249,7 +249,7 @@ fun LogsScreen(
                     // Quick Button: CURRENT MONTH
                     item(key = "filter_current") {
                         MonthFilterChip(
-                            label = "Current: ${currentYearMonth.format(monthChipFormatter)} ($currentCount)",
+                            label = String.format(strings.logsFilterCurrentMonthFormat, currentYearMonth.format(monthChipFormatter), currentCount),
                             selected = effectiveFilter is LogMonthFilter.SpecificMonth && (effectiveFilter as LogMonthFilter.SpecificMonth).yearMonth == currentYearMonth,
                             onClick = { filter = LogMonthFilter.SpecificMonth(currentYearMonth) },
                             modifier = Modifier.testTag("logs_filter_chip_current")
@@ -259,7 +259,7 @@ fun LogsScreen(
                     // Quick Button: PREVIOUS MONTH
                     item(key = "filter_previous") {
                         MonthFilterChip(
-                            label = "Previous: ${previousYearMonth.format(monthChipFormatter)} ($previousCount)",
+                            label = String.format(strings.logsFilterPreviousMonthFormat, previousYearMonth.format(monthChipFormatter), previousCount),
                             selected = effectiveFilter is LogMonthFilter.SpecificMonth && (effectiveFilter as LogMonthFilter.SpecificMonth).yearMonth == previousYearMonth,
                             onClick = { filter = LogMonthFilter.SpecificMonth(previousYearMonth) },
                             modifier = Modifier.testTag("logs_filter_chip_previous")
@@ -275,11 +275,11 @@ fun LogsScreen(
                                 effectiveFilter is LogMonthFilter.SpecificMonth && (effectiveFilter as LogMonthFilter.SpecificMonth).yearMonth < previousYearMonth ->
                                     "${(effectiveFilter as LogMonthFilter.SpecificMonth).yearMonth.format(monthChipFormatter)} (${shiftsByMonth[(effectiveFilter as LogMonthFilter.SpecificMonth).yearMonth]?.count { it.totalOnDutyMinutes > 0 } ?: 0})"
                                 effectiveFilter is LogMonthFilter.AllOlder ->
-                                    "Older ($olderCount)"
+                                    String.format(strings.logsFilterOlderCountFormat, olderCount)
                                 olderMonths.isNotEmpty() ->
-                                    "Older ($olderCount)"
+                                    String.format(strings.logsFilterOlderCountFormat, olderCount)
                                 else ->
-                                    "Older"
+                                    strings.logsFilterOlderLabel
                             }
 
                             FilterChip(
@@ -297,7 +297,7 @@ fun LogsScreen(
                                         )
                                         Icon(
                                             imageVector = Icons.Default.ArrowDropDown,
-                                            contentDescription = "Older months dropdown",
+                                            contentDescription = strings.logsOlderMonthsDropdownDesc,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
@@ -398,9 +398,9 @@ fun LogsScreen(
                         .padding(horizontal = 4.dp),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    LogsStat(label = "ON-DUTY DAYS", value = "$workedDaysCount")
-                    LogsStat(label = "ON-DUTY", value = "${totalMinutes / 60}h ${totalMinutes % 60}m", valueColor = AmberSafety500)
-                    LogsStat(label = "DISTANCE", value = "$totalDistance $distanceUnit")
+                    LogsStat(label = strings.logsStatOnDutyDays, value = "$workedDaysCount")
+                    LogsStat(label = strings.statusOnDuty, value = "${totalMinutes / 60}h ${totalMinutes % 60}m", valueColor = AmberSafety500)
+                    LogsStat(label = strings.logsStatDistance, value = "$totalDistance $distanceUnit")
                 }
             }
         }
@@ -408,9 +408,9 @@ fun LogsScreen(
         if (visibleShifts.isEmpty()) {
             item(key = "logs_empty") {
                 val emptyPrompt = when (effectiveFilter) {
-                    is LogMonthFilter.All -> "No duty logs recorded yet"
-                    is LogMonthFilter.SpecificMonth -> "No duty logs found for ${(effectiveFilter as LogMonthFilter.SpecificMonth).yearMonth.format(monthHeaderFormatter)}"
-                    is LogMonthFilter.AllOlder -> "No duty logs older than ${previousYearMonth.format(monthHeaderFormatter)}"
+                    is LogMonthFilter.All -> strings.logsEmptyAll
+                    is LogMonthFilter.SpecificMonth -> String.format(strings.logsEmptyForMonthFormat, (effectiveFilter as LogMonthFilter.SpecificMonth).yearMonth.format(monthHeaderFormatter))
+                    is LogMonthFilter.AllOlder -> String.format(strings.logsNoOlderThanFormat, previousYearMonth.format(monthHeaderFormatter))
                 }
                 Column(
                     modifier = Modifier

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_version_format">பதிப்பு %1$s (உருவாக்கம் %2$d)</string>
+</resources>

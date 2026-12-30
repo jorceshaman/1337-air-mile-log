@@ -402,7 +402,7 @@ fun MainAppContainer(viewModel: ShortHaulViewModel) {
                                     trailingIcon = {
                                         Icon(
                                             imageVector = Icons.Default.ArrowDropDown,
-                                            contentDescription = "Switch Driver",
+                                            contentDescription = strings.switchDriverButton,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     },
@@ -415,7 +415,7 @@ fun MainAppContainer(viewModel: ShortHaulViewModel) {
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Shield,
-                                        contentDescription = "Roadside Inspection Mode",
+                                        contentDescription = strings.roadsideInspectionTitle,
                                         tint = AmberSafety500
                                     )
                                 }

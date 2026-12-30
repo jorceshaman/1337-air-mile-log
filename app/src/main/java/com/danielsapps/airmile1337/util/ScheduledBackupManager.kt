@@ -174,7 +174,7 @@ object ScheduledBackupManager {
         val strings = AppLocalization.getStrings(settings.appLanguage, context)
         val notificationUri = firstSavedPdfUri ?: firstSavedBakUri
         val notificationMime = if (firstSavedPdfUri != null) "application/pdf" else "application/octet-stream"
-        val folderLabel = BackupStorageHelper.getFolderDisplayName(context, settings.backupFolderUri)
+        val folderLabel = BackupStorageHelper.getFolderDisplayName(context, settings.backupFolderUri, settings.appLanguage)
         val fileTypesSummary = when {
             settings.scheduledBackupIncludeBak && settings.scheduledBackupIncludePdf -> strings.notifBackupBakAndPdfSummary
             settings.scheduledBackupIncludePdf -> strings.notifBackupPdfOnlySummary
@@ -191,7 +191,8 @@ object ScheduledBackupManager {
             title = strings.notifBackupCompletedTitle,
             message = message,
             fileUri = notificationUri,
-            mimeType = notificationMime
+            mimeType = notificationMime,
+            appLanguage = settings.appLanguage
         )
 
         return ScheduledBackupExecutionResult(

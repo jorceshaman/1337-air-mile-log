@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_version_format">Versão %1$s (Compilação %2$d)</string>
+</resources>

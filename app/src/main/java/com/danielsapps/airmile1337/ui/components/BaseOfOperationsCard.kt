@@ -159,8 +159,13 @@ fun BaseOfOperationsCard(
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                            val vehicleSummary = if (truckNumber.isNotBlank()) {
+                                listOf(truckNumber, trailerNumber).filter { it.isNotBlank() }.joinToString(" / ")
+                            } else {
+                                strings.baseUnitNa
+                            }
                             Text(
-                                text = if (truckNumber.isNotBlank()) "$truckNumber ${if (trailerNumber.isNotBlank()) "/ $trailerNumber" else ""}" else strings.baseUnitNa,
+                                text = vehicleSummary,
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSurface
                             )

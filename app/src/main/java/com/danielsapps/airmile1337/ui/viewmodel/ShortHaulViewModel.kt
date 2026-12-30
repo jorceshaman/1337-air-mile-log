@@ -630,7 +630,11 @@ class ShortHaulViewModel(application: Application) : AndroidViewModel(applicatio
         val shift = activeShift.value
         if (settings.geofencingEnabled && shift != null && shift.status == ShortHaulShiftEntity.STATUS_ON_DUTY) {
             viewModelScope.launch {
-                _geofenceStatus.value = _geofenceStatus.value.copy(isPinging = true, statusMessage = "Pinging GPS...")
+                _geofenceStatus.value = _geofenceStatus.value.copy(
+                    isPinging = true,
+                    statusMessage = "Pinging GPS...",
+                    statusType = com.danielsapps.airmile1337.util.GeofenceStatusType.PINGING
+                )
                 pingGpsLocationInternal(shift, settings)
             }
         }
@@ -669,6 +673,7 @@ class ShortHaulViewModel(application: Application) : AndroidViewModel(applicatio
                 lastPingTimestampMillis = System.currentTimeMillis(),
                 isPinging = false,
                 statusMessage = "Updated",
+                statusType = com.danielsapps.airmile1337.util.GeofenceStatusType.UPDATED,
                 deviceLat = location.latitude,
                 deviceLng = location.longitude,
                 terminalLat = settings.terminalLatitude,
@@ -679,7 +684,11 @@ class ShortHaulViewModel(application: Application) : AndroidViewModel(applicatio
                 refreshComplianceData()
             }
         } else {
-            _geofenceStatus.value = _geofenceStatus.value.copy(isPinging = false, statusMessage = "Fix unavailable")
+            _geofenceStatus.value = _geofenceStatus.value.copy(
+                isPinging = false,
+                statusMessage = "Fix unavailable",
+                statusType = com.danielsapps.airmile1337.util.GeofenceStatusType.FIX_UNAVAILABLE
+            )
         }
     }
 
@@ -1520,7 +1529,11 @@ class ShortHaulViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             val updated = dvir.copy(
                 repairStatus = repairStatus,
-                repairCertifiedBy = certifiedBy.trim().ifBlank { driverSettings.value.driverName.ifBlank { "Carrier Mechanic" } },
+                repairCertifiedBy = certifiedBy.trim().ifBlank {
+                    driverSettings.value.driverName.ifBlank {
+                        com.danielsapps.airmile1337.util.AppLocalization.getStrings(driverSettings.value.appLanguage).pdfDvirAuthorizedMechanicFallback
+                    }
+                },
                 repairNotes = repairNotes.trim(),
                 repairedAtMillis = System.currentTimeMillis()
             )
@@ -1575,9 +1588,10 @@ class ShortHaulViewModel(application: Application) : AndroidViewModel(applicatio
     ) {
         viewModelScope.launch {
             val target = repository.getDriverSettingsDirect(profileId)
+            val strings = com.danielsapps.airmile1337.util.AppLocalization.getStrings(driverSettings.value.appLanguage)
             if (target.pinCode.isNotBlank()) {
                 if (enteredPin == null || enteredPin.trim() != target.pinCode.trim()) {
-                    onResult(false, "Incorrect 4-digit PIN for ${target.driverName.ifBlank { "Driver" }}")
+                    onResult(false, String.format(strings.pinErrorIncorrectForDriverFormat, target.driverName.ifBlank { strings.profileFallbackDriverName }))
                     return@launch
                 }
             }
@@ -1619,14 +1633,15 @@ class ShortHaulViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             val source = repository.getDriverSettingsDirect(sourceId)
             val dest = repository.getDriverSettingsDirect(destinationId)
+            val strings = com.danielsapps.airmile1337.util.AppLocalization.getStrings(driverSettings.value.appLanguage)
 
             if (source.pinCode.isNotBlank() && (sourcePin == null || sourcePin.trim() != source.pinCode.trim())) {
-                onResult(false, "Incorrect PIN for source profile ${source.driverName.ifBlank { "Driver $sourceId" }}")
+                onResult(false, String.format(strings.mergeErrorIncorrectSourcePinFormat, source.driverName.ifBlank { String.format(strings.activeDriverChipFormat, sourceId) }))
                 return@launch
             }
 
             if (dest.pinCode.isNotBlank() && (destPin == null || destPin.trim() != dest.pinCode.trim())) {
-                onResult(false, "Incorrect PIN for destination profile ${dest.driverName.ifBlank { "Driver $destinationId" }}")
+                onResult(false, String.format(strings.mergeErrorIncorrectDestPinFormat, dest.driverName.ifBlank { String.format(strings.activeDriverChipFormat, destinationId) }))
                 return@launch
             }
 
@@ -1636,7 +1651,7 @@ class ShortHaulViewModel(application: Application) : AndroidViewModel(applicatio
             }
 
             repository.mergeProfiles(sourceId, destinationId)
-            onResult(true, "Successfully merged records into ${dest.driverName.ifBlank { "Destination Profile" }}")
+            onResult(true, String.format(strings.mergeSuccessIntoDestFormat, dest.driverName.ifBlank { String.format(strings.activeDriverChipFormat, destinationId) }))
         }
     }
 

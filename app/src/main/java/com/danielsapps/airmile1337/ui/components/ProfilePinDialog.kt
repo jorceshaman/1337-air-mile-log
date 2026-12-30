@@ -42,10 +42,10 @@ import com.danielsapps.airmile1337.ui.theme.ViolationRed
 
 @Composable
 fun ProfilePinDialog(
-    title: String = "Enter Driver PIN",
-    subtitle: String = "4-digit security code",
-    expectedPin: String? = null,
     strings: com.danielsapps.airmile1337.util.AppStrings = com.danielsapps.airmile1337.util.AppLocalization.getStrings("en"),
+    title: String = strings.pinDialogDefaultTitle,
+    subtitle: String = strings.pinDialogSubtitleDefault,
+    expectedPin: String? = null,
     onPinConfirmed: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -211,7 +211,7 @@ fun ProfilePinDialog(
                                         "DEL" -> {
                                             Icon(
                                                 imageVector = Icons.AutoMirrored.Filled.Backspace,
-                                                contentDescription = "Backspace",
+                                                contentDescription = strings.pinBackspaceDesc,
                                                 tint = MaterialTheme.colorScheme.onSurface,
                                                 modifier = Modifier.size(20.dp)
                                             )

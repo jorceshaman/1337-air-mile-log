@@ -102,32 +102,41 @@ fun DotInspectionScreen(
         allShifts.firstOrNull { it.totalOnDutyMinutes > 0 || it.carrierName.isNotBlank() || it.baseOfOperations.isNotBlank() }
     }
 
-    val resolvedCarrierName = remember(displayShift, driverSettings, activeCarrierProfile, mostRecentShift) {
+    // Dedicated in-view inspection language defaulting to English (en), independent of appLanguage
+    var inspectionLang by remember { mutableStateOf(AppLocalization.LANGUAGE_EN) }
+    val strings = remember(inspectionLang) {
+        AppLocalization.getStrings(inspectionLang)
+    }
+    val driverStrings = remember(driverSettings.appLanguage) {
+        AppLocalization.getStrings(driverSettings.appLanguage)
+    }
+
+    val resolvedCarrierName = remember(displayShift, driverSettings, activeCarrierProfile, mostRecentShift, strings) {
         listOfNotNull(
             displayShift?.carrierName,
             driverSettings.carrierName,
             activeCarrierProfile?.carrierName,
             mostRecentShift?.carrierName
-        ).firstOrNull { it.isNotBlank() } ?: "Not Specified"
+        ).firstOrNull { it.isNotBlank() } ?: strings.pdfNotSpecified
     }
-    val resolvedUsdotNumber = remember(displayShift, driverSettings, activeCarrierProfile, mostRecentShift) {
+    val resolvedUsdotNumber = remember(displayShift, driverSettings, activeCarrierProfile, mostRecentShift, strings) {
         listOfNotNull(
             displayShift?.usdotNumber,
             driverSettings.usdotNumber,
             activeCarrierProfile?.usdotNumber,
             mostRecentShift?.usdotNumber
-        ).firstOrNull { it.isNotBlank() } ?: "Not Specified"
+        ).firstOrNull { it.isNotBlank() } ?: strings.pdfNotSpecified
     }
-    val resolvedDriverName = remember(driverSettings) {
-        driverSettings.driverName.ifBlank { "Not Specified" }
+    val resolvedDriverName = remember(driverSettings, strings) {
+        driverSettings.driverName.ifBlank { strings.pdfNotSpecified }
     }
-    val resolvedTerminalLocation = remember(displayShift, driverSettings, activeCarrierProfile, mostRecentShift) {
+    val resolvedTerminalLocation = remember(displayShift, driverSettings, activeCarrierProfile, mostRecentShift, strings) {
         listOfNotNull(
             displayShift?.baseOfOperations,
             driverSettings.defaultBaseOfOperations,
             activeCarrierProfile?.baseOfOperations,
             mostRecentShift?.baseOfOperations
-        ).firstOrNull { it.isNotBlank() } ?: "Not Specified"
+        ).firstOrNull { it.isNotBlank() } ?: strings.pdfNotSpecified
     }
 
     val recentInspectionDvirs = remember(allDvirs, displayShift, driverSettings.countryMode, todayEpochDay, terminalZone) {
@@ -157,15 +166,6 @@ fun DotInspectionScreen(
     // Intercept system back button in Officer Lock Mode so an inspecting officer cannot accidentally exit to personal tabs
     BackHandler(enabled = onNavigateBack != null) {
         requestExitInspection()
-    }
-
-    // Dedicated in-view inspection language defaulting to English (en), independent of appLanguage
-    var inspectionLang by remember { mutableStateOf(AppLocalization.LANGUAGE_EN) }
-    val strings = remember(inspectionLang) {
-        AppLocalization.getStrings(inspectionLang)
-    }
-    val driverStrings = remember(driverSettings.appLanguage) {
-        AppLocalization.getStrings(driverSettings.appLanguage)
     }
 
     if (showExitPinDialog && onNavigateBack != null) {
@@ -253,7 +253,7 @@ fun DotInspectionScreen(
         }
         appendLine("==================================================")
         appendLine(String.format(strings.dotReportCarrierHeaderFormat, resolvedCarrierName))
-        appendLine("${driverSettings.getCarrierNumberLabel()}: $resolvedUsdotNumber")
+        appendLine("${driverSettings.getCarrierNumberLabel(strings)}: $resolvedUsdotNumber")
         appendLine(String.format(strings.dotReportDriverHeaderFormat, resolvedDriverName))
         appendLine(String.format(strings.dotReportDateHeaderFormat, inspectionDate, terminalZone.id))
         appendLine("${strings.primaryTerminalLocation}: $resolvedTerminalLocation")
@@ -280,7 +280,7 @@ fun DotInspectionScreen(
             appendLine("${strings.primaryTerminalLocation}: ${displayShift.baseOfOperations.ifBlank { resolvedTerminalLocation }}")
             appendLine("${strings.truckTrailerLabel}: ${displayShift.truckNumber.ifBlank { driverSettings.defaultTruckNumber.ifBlank { "N/A" } }} / ${displayShift.getAllTrailersList().joinToString(", ").ifBlank { "N/A" }}")
             appendLine("${strings.startOdometerLabel}: ${displayShift.startOdometer} ${driverSettings.getDistanceUnit()}")
-            appendLine("${driverSettings.getExemptionRadiusLabel()}: ${strings.complianceGood}")
+            appendLine("${driverSettings.getExemptionRadiusLabel(strings)}: ${strings.complianceGood}")
         } else {
             appendLine("${strings.statusOffDuty} ${strings.dotReportNoOnDutyShiftToday}")
         }
@@ -297,13 +297,13 @@ fun DotInspectionScreen(
                 val hours = shift.totalOnDutyMinutes / 60
                 val mins = shift.totalOnDutyMinutes % 60
                 val dutyStr = if (shift.totalOnDutyMinutes == 0) strings.statusOffDuty else "${hours}h ${mins}m"
-                appendLine("$sDate | In: $sStart | Out: $sEnd | Duty: $dutyStr | Base: ${shift.baseOfOperations}")
+                appendLine(String.format(strings.dotReportPrecedingShiftLineFormat, sDate, sStart, sEnd, dutyStr, shift.baseOfOperations))
             }
         }
         appendLine(String.format(strings.dotReportPrecedingTotalFormat, preceding7Days.totalHoursFormatted))
-        appendLine(String.format(strings.dotReportPrecedingCycleFormat, driverSettings.getCycleLabel(), preceding7Days.cycleUsedFormatted, preceding7Days.remainingCycleFormatted))
+        appendLine(String.format(strings.dotReportPrecedingCycleFormat, driverSettings.getCycleLabel(strings), preceding7Days.cycleUsedFormatted, preceding7Days.remainingCycleFormatted))
         appendLine("--------------------------------------------------")
-        appendLine("${driverSettings.getDvirStandardLabel()}:")
+        appendLine("${driverSettings.getDvirStandardLabel(strings)}:")
         if (recentInspectionDvirs.isEmpty()) {
             appendLine(strings.dotReportNoDvirsLogged)
         } else {
@@ -501,7 +501,7 @@ fun DotInspectionScreen(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
-                        Text("${driverSettings.getCarrierNumberLabel()}:", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                        Text("${driverSettings.getCarrierNumberLabel(strings)}:", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                         Text(resolvedUsdotNumber, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.bodyMedium)
                     }
 
@@ -714,7 +714,7 @@ fun DotInspectionScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = driverSettings.getDvirStandardLabel().uppercase(Locale.US),
+                        text = driverSettings.getDvirStandardLabel(strings).uppercase(Locale.US),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -739,7 +739,7 @@ fun DotInspectionScreen(
                             ) {
                                 Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                                     Text(
-                                        text = "${dvir.normalizedType} • ${dvir.truckNumber.ifBlank { "N/A" }}" +
+                                        text = "${dvir.localizedType(strings)} • ${dvir.truckNumber.ifBlank { strings.baseUnitNa }}" +
                                             if (dvir.trailerNumber.isNotBlank()) " / ${dvir.trailerNumber}" else "",
                                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                                         color = MaterialTheme.colorScheme.onSurface
@@ -761,7 +761,7 @@ fun DotInspectionScreen(
                                         if (dvir.isDefectResolved) {
                                             val notesSuffix = if (dvir.repairNotes.isNotBlank()) " — ${dvir.repairNotes}" else ""
                                             Text(
-                                                text = "${dvir.repairStatus}: ${dvir.repairCertifiedBy}$notesSuffix",
+                                                text = "${if (dvir.repairStatus == com.danielsapps.airmile1337.data.model.DvirInspectionEntity.REPAIR_STATUS_NOT_NEEDED) strings.dvirRepairUnnecessary else strings.dvirDefectsCorrected}: ${dvir.repairCertifiedBy}$notesSuffix",
                                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                                 color = EmeraldOnDuty
                                             )
@@ -898,10 +898,10 @@ fun DotInspectionScreen(
                         onClick = {
                             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
-                                putExtra(Intent.EXTRA_SUBJECT, "FMCSA 150 Air-Mile Time Record - ${driverSettings.driverName}")
+                                putExtra(Intent.EXTRA_SUBJECT, if (driverSettings.isCanada()) String.format(strings.dotShareSubjectCanadaFormat, driverSettings.driverName) else String.format(strings.dotShareSubjectUsFormat, driverSettings.driverName))
                                 putExtra(Intent.EXTRA_TEXT, buildOfficialReportText(viewModel.elapsedShiftMillis.value))
                             }
-                            context.startActivity(Intent.createChooser(shareIntent, "Share DOT Time Record"))
+                            context.startActivity(Intent.createChooser(shareIntent, if (driverSettings.isCanada()) strings.dotShareChooserTitleCanada else strings.dotShareChooserTitleUs))
                         },
                         modifier = Modifier
                             .weight(1f)
